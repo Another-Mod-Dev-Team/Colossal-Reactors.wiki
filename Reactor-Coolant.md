@@ -2,8 +2,6 @@
 
 Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListener`.
 
-Back to [index](README.md).
-
 ## Root document
 
 | Field | Type | Required | Description |
