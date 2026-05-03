@@ -23,7 +23,7 @@ Each entry defines one coolant “tier” for interior blocks and/or liquids.
 | `valid_liquids` | array of strings | one of blocks/liquids | `[]` | Fluid ids or `#fluid` tags. |
 | `fuel` | double | no | `1.0` | Fuel consumption multiplier for this material. |
 | `energy` | double | no | `1.0` | Energy (RF) multiplier. |
-| `overheating` | double | no | `fuel value` | Stability / cooling strength when unstability is enabled; higher = more effective overheating contribution in simulation. |
+| `overheating` | double | no | `fuel` | Stability / cooling strength when unstability is enabled; higher = more effective overheating contribution in simulation. |
 | `must_source` | boolean | no | `true` | If `true`, only **source** fluid blocks count as this heat sink; flowing matches fluid type but is treated like weak interior (air-like path). |
 
 Rules:
