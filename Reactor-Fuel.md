@@ -35,6 +35,29 @@ Merge: `fuel_id` is the map key; later files overwrite earlier definitions when 
 - `net.unfamily.colossal_reactors.fuel.FuelLoader`
 - `net.unfamily.colossal_reactors.fuel.FuelDefinition`
 
-## Example
-
-See `data/colossal_reactors/recipe/reactor/reactor_fuel.json` in the mod jar or sources.
+## Example (Default Datapack)
+```json
+{
+  "type": "colossal_reactors:fuel",
+  "entries": [
+    {
+      "fuel_id": "colossal_reactors:uranium",
+      "inputs": ["#c:ingots/uranium"],
+      "output": "colossal_reactors:nuclear_waste",
+      "units_per_fuel": 1000,
+      "units_per_waste": 1000,
+      "base_rf_per_tick": 400.0,
+      "base_fuel_units_per_tick": 0.03
+    },
+    {
+      "fuel_id": "colossal_reactors:azurite",
+      "inputs": ["#c:ingots/azurite"],
+      "output": "colossal_reactors:nuclear_waste",
+      "units_per_fuel": 500,
+      "units_per_waste": 1500,
+      "base_rf_per_tick": 1000.0,
+      "base_fuel_units_per_tick": 0.03
+    }
+  ]
+}
+```
