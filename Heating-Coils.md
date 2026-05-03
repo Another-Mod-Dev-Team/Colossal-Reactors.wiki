@@ -68,7 +68,7 @@ If no coils load from datapacks, or the builtin file is missing from the scan, t
 - `net.unfamily.colossal_reactors.heatingcoil.HeatingCoilLoader`
 - `net.unfamily.colossal_reactors.heatingcoil.HeatingCoilDefinition`
 
-## Example
+## Example (Default datapack)
 
 ```json
 {
