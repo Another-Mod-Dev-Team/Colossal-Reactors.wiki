@@ -2,8 +2,6 @@
 
 Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListener` (same scan as reactor fuel/coolant; path is free under `recipe/`).
 
-Back to [README](README.md).
-
 ## Root document
 
 | Field | Type | Required | Description |
