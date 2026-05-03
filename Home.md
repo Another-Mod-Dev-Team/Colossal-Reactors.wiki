@@ -16,7 +16,7 @@ Java entry points:
 - `net.unfamily.colossal_reactors.datapack.LoadDataReloadListener`
 - `net.unfamily.colossal_reactors.datapack.ReactorDataReloadListener`
 
-## Index — one page per JSON `type`
+## Index
 
 | Page | `type` value | Typical location (mod builtin) |
 |------|--------------|--------------------------------|
