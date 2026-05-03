@@ -7,9 +7,6 @@ Colossal Reactors loads custom JSON from two independent **server reload** pipel
 | **Load data** | `load` | `data/<namespace>/load/**/*.json` | Heating coil definitions (`colossal_reactors:heating_coils`). |
 | **Reactor data** | `recipe` | `data/<namespace>/recipe/**/*.json` | Reactor fuel, coolant, heat sinks, melter recipes, melter heats, radiation scrubber catalysts. |
 
-- **Namespace:** any mod id (`colossal_reactors`, `kubejs`, etc.).
-- **Subfolders:** allowed; listeners match by path suffix and root `type` field.
-
 Java entry points:
 
 - `net.unfamily.colossal_reactors.datapack.LoadDataReloadListener`
