@@ -56,6 +56,7 @@ Each element of `consume` is an object that may contain **one or more** of these
 | `substain` | int | RF per tick sustain. |
 
 ### `burnable`
+Burnable is a special type of item. Can burn any burnable items.
 
 Object with only `activation` and `substain` (no nested `id`). Extra burnable fuel requirement.
 
