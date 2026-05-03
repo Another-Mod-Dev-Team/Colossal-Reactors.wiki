@@ -21,7 +21,6 @@ Back to [index](README.md).
 | `rf_increment_percent` | int | no | `0` | RF production modifier (percent semantics in `CoolantDefinition`). |
 | `mb_decrement_percent` | int | no | `100` | |
 | `reduce_rf_production` | boolean | no | from `consumes_fluid_for_steam` legacy | Water-style mode: RF → steam conversion path. |
-| `consumes_fluid_for_steam` | boolean | no | — | **Legacy:** if `reduce_rf_production` absent, this sets it. |
 | `rf_to_coolant_factor` | double | no | `0.45` | RF per mB coolant for steam conversion / stability. |
 | `steam_per_coolant` | double | no | `1.0` | Steam mB per mB coolant consumed. |
 | `overheating` | double | no | `1.0` | Thermal / stability channel when reactor unstability is enabled (see simulation). |
