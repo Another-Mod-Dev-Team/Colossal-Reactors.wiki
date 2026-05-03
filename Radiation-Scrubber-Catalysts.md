@@ -40,7 +40,7 @@ Loader javadoc: multiple files/entries merge — **catalysts concatenated**, **l
 - `net.unfamily.colossal_reactors.Config.ENABLE_RADIATION_MANAGEMENT`
 - `net.unfamily.colossal_reactors.data.RadiationManagementCondition`
 
-## Builtin example
+## Example (Default Datapack)
 ```json
 {
   "type": "colossal_reactors:radiation_scrubber_catalysts",
