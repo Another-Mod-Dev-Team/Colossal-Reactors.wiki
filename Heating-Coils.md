@@ -20,7 +20,7 @@ This has been designed to allow them to be easily integrated with other mods tha
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
-| `id` | string (Identifier) | — | **Required.** Coil recipe id (e.g. `colossal_reactors:heating_coil_energy`). Duplicate ids across merged files: **last write wins**. |
+| `id` | string (Identifier) | — | **Required.** Coil recipe id (e.g. `colossal_reactors:heating_coil_energy`). Duplicate ids across merged files: **last write wins**. When creating the ID, you can enter ‘colossal_reactors:’ or something else; for example, ‘another:test’ will become ‘colossal_reactors:another_test’.|
 | `duration` | int | `60` | Tick duration for one cycle (invalid or ≤0 falls back to 60). |
 | `consume` | array | `[]` | Ordered list of **consume options** (see below). |
 | `all_sides` | boolean | `false` | Machine-specific flag (`HeatingCoilDefinition`). |
