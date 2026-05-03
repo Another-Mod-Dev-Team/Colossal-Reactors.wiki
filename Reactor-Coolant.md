@@ -38,6 +38,23 @@ Merge: `coolant_id` is the map key.
 - `net.unfamily.colossal_reactors.coolant.CoolantLoader`
 - `net.unfamily.colossal_reactors.coolant.CoolantDefinition`
 
-## Example
+## Example (Default Datapack)
 
-See `data/colossal_reactors/recipe/reactor/reactor_coolant.json` in the mod jar or sources.
+```json
+{
+  "type": "colossal_reactors:coolant",
+  "entries": [
+    {
+      "coolant_id": "colossal_reactors:water",
+      "inputs": ["#c:water"],
+      "output": "#c:steam",
+      "rf_increment_percent": 0,
+      "mb_decrement_percent": 100,
+      "reduce_rf_production": true,
+      "rf_to_coolant_factor": 0.45,
+      "steam_per_coolant": 1.0,
+      "overheating": 0.26
+    }
+  ]
+}
+```
