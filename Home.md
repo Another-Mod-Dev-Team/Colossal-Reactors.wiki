@@ -28,9 +28,3 @@ Java entry points:
 | [Melter heats](melter-heats) | `colossal_reactors:melter_heats` | `data/colossal_reactors/recipe/melter/melter_heats.json` |
 
 Other `type` values handled under `recipe/` (same listener, not covered in this folder set): `colossal_reactors:melter_recipes`, `colossal_reactors:melter_heats`, `colossal_reactors:radiation_scrubber_catalysts` — see `ReactorDataReloadListener` and the corresponding loaders in source.
-
-## Conventions
-
-- **Identifiers:** Minecraft 1.21+ style `namespace:path` (NeoForge / Mojang mappings in code use `Identifier`).
-- **Tags:** prefix with `#` (e.g. `#c:water`, `#minecraft:ice`).
-- **Comments:** JSON has no comments; use a sidecar wiki page or `_comment` keys only if your toolchain strips unknown keys (not supported by default loaders).
