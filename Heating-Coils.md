@@ -2,8 +2,6 @@
 
 Loaded from **`data/<namespace>/load/**/*.json`** by `LoadDataReloadListener`.
 
-Back to [index](README.md).
-
 ## Root document
 
 | Field | Type | Required | Description |
