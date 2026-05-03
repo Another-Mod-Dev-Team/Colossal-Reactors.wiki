@@ -20,7 +20,7 @@ Java entry points:
 
 | Page | `type` value | Typical location (mod builtin) |
 |------|--------------|--------------------------------|
-| [Heating Coils](heating-coils) | `colossal_reactors:heating_coils` | `data/colossal_reactors/load/*.json` |
+| [Heating Coils](heating-coils) | `colossal_reactors:heating_coils` | `data/colossal_reactors/load/heating_coils.json` |
 | [Reactor Fuel](reactor-fuel) | `colossal_reactors:fuel` | `data/colossal_reactors/recipe/reactor/reactor_fuel.json` |
 | [Reactor Coolant](reactor-coolant) | `colossal_reactors:coolant` | `data/colossal_reactors/recipe/reactor/reactor_coolant.json` |
 | [Reactor Heat Sinks](reactor-heat-sinks) | `colossal_reactors:heat_sinks` | `data/colossal_reactors/recipe/reactor/reactor_heat_sinks.json`|
