@@ -24,7 +24,6 @@ Back to [index](README.md).
 | `rf_to_coolant_factor` | double | no | `0.45` | RF per mB coolant for steam conversion / stability. |
 | `steam_per_coolant` | double | no | `1.0` | Steam mB per mB coolant consumed. |
 | `overheating` | double | no | `1.0` | Thermal / stability channel when reactor unstability is enabled (see simulation). |
-| `fluid_color` | string (`#RRGGBB`) or int | no | builtin water tint | ARGB bar color for input fluid. |
 | `output_color` | string or int | no | builtin steam tint | ARGB for output / steam display. |
 | `overwritable` | boolean | no | from file | Same merge rule as fuel. |
 
