@@ -10,7 +10,6 @@ Back to [index](README.md).
 |-------|------|----------|-------------|
 | `type` | string | yes | Must be `colossal_reactors:fuel`. |
 | `entries` | array of objects | yes | One object per fuel definition. |
-| `overwritable` | boolean | no (default `true`) | When `false` at **file** root, entries in this file use that default for each entry’s `overwritable` unless the entry overrides. |
 
 ## Entry object (`entries[]`)
 
