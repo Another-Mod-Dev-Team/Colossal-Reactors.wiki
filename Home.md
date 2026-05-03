@@ -9,7 +9,6 @@ Colossal Reactors loads custom JSON from two independent **server reload** pipel
 
 - **Namespace:** any mod id (`colossal_reactors`, `kubejs`, etc.).
 - **Subfolders:** allowed; listeners match by path suffix and root `type` field.
-- **Merge order:** multiple files and packs are merged; later resources override earlier ones where the code uses maps (`fuel_id`, `coolant_id`) or **last wins** for heating coil ids. Heat sinks use an ordered list; see [Reactor heat sinks](reactor-heat-sinks.md) for `overwrite`.
 
 Java entry points:
 
