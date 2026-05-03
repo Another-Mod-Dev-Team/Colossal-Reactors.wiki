@@ -58,9 +58,12 @@ Each element of `consume` is an object that may contain **one or more** of these
 ### `burnable`
 Burnable is a special type of item. Can burn any burnable items.
 
-Object with only `activation` and `substain` (no nested `id`). Extra burnable fuel requirement.
-
 Empty consume entries are skipped. An option with no recognized sub-blocks is dropped.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `activation` | int | Cumulative Burning Time for activation. |
+| `substain` | int | Cumulative Burning Time per tick sustain. |
 
 ## Builtin fallback
 
