@@ -70,4 +70,56 @@ If no coils load from datapacks, or the builtin file is missing from the scan, t
 
 ## Example
 
-See `data/colossal_reactors/load/heating_coils.json` in the mod jar or sources.
+{
+  "type": "colossal_reactors:heating_coils",
+  "coils": [
+    {
+      "id": "colossal_reactors:heating_coil_resource",
+      "all_sides": true,
+      "no_energy": true,
+      "duration": 60,
+      "consume": [
+        {
+          "fluid":{
+            "id": "#c:steam",
+            "activation": 10000,
+            "substain": 100
+          }
+        },
+        {
+          "item":{
+            "id": "#c:ingots/uranium",
+            "activation": 1,
+            "substain": 1
+          }
+        },
+        {
+          "fluid": {
+            "id": "#c:water",
+            "activation": 20000,
+            "substain": 200
+          },
+          "burnable": {
+            "activation": 20000,
+            "substain": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "colossal_reactors:heating_coil_energy",
+      "no_item": true,
+      "no_fluid": true,
+      "duration": 60,
+      "consume": [
+        {
+          "energy": {
+            "activation": 10000,
+            "substain": 100
+          }
+        }
+      ]
+    }
+  ]
+}
+
