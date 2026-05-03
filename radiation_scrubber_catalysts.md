@@ -8,8 +8,6 @@ Additionally, **`ENABLE_RADIATION_MANAGEMENT`** must be **`true`** in the Coloss
 
 **Summary:** treat this JSON as **pack dev for the radiation-management + Mekanism scenario**. The file may still be **parsed on every server datapack reload** if it exists under `recipe/` (values are applied to `RadiationScrubberCatalystsLoader`); gameplay relevance is when you actually use the Radiation Scrubber with Mekanism and the config enabled.
 
-Back to [README](README.md).
-
 ---
 
 ## Path and loader
