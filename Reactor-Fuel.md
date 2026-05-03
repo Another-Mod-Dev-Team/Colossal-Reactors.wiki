@@ -1,9 +1,6 @@
 # Reactor fuel (`colossal_reactors:fuel`)
 
 Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListener` (any subdirectory under `recipe/` is scanned).
-
-Back to [index](README.md).
-
 ## Root document
 
 | Field | Type | Required | Description |
