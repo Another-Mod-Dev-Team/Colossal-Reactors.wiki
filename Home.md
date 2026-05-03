@@ -23,7 +23,9 @@ Java entry points:
 | [Heating coils](heating-coils) | `colossal_reactors:heating_coils` | `data/colossal_reactors/load/*.json` |
 | [Reactor fuel](reactor-fuel) | `colossal_reactors:fuel` | `data/colossal_reactors/recipe/reactor/reactor_fuel.json` |
 | [Reactor coolant](reactor-coolant) | `colossal_reactors:coolant` | `data/colossal_reactors/recipe/reactor/reactor_coolant.json` |
-| [Reactor heat sinks](reactor-heat-sinks) | `colossal_reactors:heat_sinks` | `data/colossal_reactors/recipe/reactor/reactor_heat_sinks.json` |
+| [Reactor heat sinks](reactor-heat-sinks) | `colossal_reactors:heat_sinks` | `data/colossal_reactors/recipe/reactor/reactor_heat_sinks.json`|
+| [Melter recipes](melter-recipes) | `colossal_reactors:melter_recipes` | `data/colossal_reactors/recipe/melter/melter_recipes.json` |
+| [Melter heats](melter-heats) | `colossal_reactors:melter_heats` | `data/colossal_reactors/recipe/melter/melter_heats.json` |
 
 Other `type` values handled under `recipe/` (same listener, not covered in this folder set): `colossal_reactors:melter_recipes`, `colossal_reactors:melter_heats`, `colossal_reactors:radiation_scrubber_catalysts` — see `ReactorDataReloadListener` and the corresponding loaders in source.
 
