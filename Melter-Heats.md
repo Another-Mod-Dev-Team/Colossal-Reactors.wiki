@@ -1,8 +1,6 @@
 # Melter heats (`colossal_reactors:melter_heats`)
 
-Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListener`.
-
-Back to [README](README.md).
+Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListener`
 
 ## Root document
 
