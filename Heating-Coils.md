@@ -70,7 +70,7 @@ If no coils load from datapacks, or the builtin file is missing from the scan, t
 
 ## Example
 
-{
+`{
   "type": "colossal_reactors:heating_coils",
   "coils": [
     {
@@ -122,4 +122,6 @@ If no coils load from datapacks, or the builtin file is missing from the scan, t
     }
   ]
 }
+`
+
 
