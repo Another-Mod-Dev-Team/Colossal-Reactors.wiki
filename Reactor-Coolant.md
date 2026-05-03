@@ -10,7 +10,6 @@ Back to [index](README.md).
 |-------|------|----------|-------------|
 | `type` | string | yes | Must be `colossal_reactors:coolant`. |
 | `entries` | array of objects | yes | One object per coolant definition. |
-| `overwritable` | boolean | no (default `true`) | File-level default for entry `overwritable`. |
 
 ## Entry object (`entries[]`)
 
