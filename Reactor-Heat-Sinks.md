@@ -10,7 +10,6 @@ Back to [index](README.md).
 |-------|------|----------|-------------|
 | `type` | string | yes | Must be `colossal_reactors:heat_sinks`. |
 | `entries` | array of objects | yes | Ordered list of heat sink **definitions** (order matters for builder GUI indices after synthetic “air” option). |
-| `overwrite` | boolean | no | If `true`, clears all previously loaded heat sink entries from earlier files in this reload before appending this file’s `entries`. |
 
 There is **no** top-level `air` object: interior air uses a normal entry with `valid_blocks: ["minecraft:air"]` (see builtin JSON).
 
