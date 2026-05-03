@@ -6,7 +6,7 @@ Loaded from **`data/<namespace>/load/**/*.json`** by `LoadDataReloadListener`.
 Every time a heating coil is declared, it will create new blocks and therefore requires a full restart of MC.
 Reloading will only reload the logical part of the coils.
 
-The coil blocks that are created will have _on/_off at the end of their ID.
+The coil blocks that are created will have _on, _off at the end of their ID.
 This has been designed to allow them to be easily integrated with other mods that might accept an external heater.
 
 ## Root document
