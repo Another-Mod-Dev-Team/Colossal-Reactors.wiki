@@ -26,5 +26,7 @@ Java entry points:
 | [Reactor Heat Sinks](reactor-heat-sinks) | `colossal_reactors:heat_sinks` | `data/colossal_reactors/recipe/reactor/reactor_heat_sinks.json`|
 | [Melter Recipes](melter-recipes) | `colossal_reactors:melter_recipes` | `data/colossal_reactors/recipe/melter/melter_recipes.json` |
 | [Melter Heats](melter-heats) | `colossal_reactors:melter_heats` | `data/colossal_reactors/recipe/melter/melter_heats.json` |
+| [Radiation Scrubber Catalysts](radiation_scrubber_catalysts) | `colossal_reactors:radiation_scrubber_catalysts` | `data/colossal_reactors/recipe/colossal_reactors:radiation_scrubber_catalysts.json` |
+
 
 Other `type` values handled under `recipe/` (same listener, not covered in this folder set): `colossal_reactors:melter_recipes`, `colossal_reactors:melter_heats`, `colossal_reactors:radiation_scrubber_catalysts` — see `ReactorDataReloadListener` and the corresponding loaders in source.
