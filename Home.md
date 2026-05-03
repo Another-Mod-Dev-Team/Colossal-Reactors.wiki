@@ -20,10 +20,10 @@ Java entry points:
 
 | Page | `type` value | Typical location (mod builtin) |
 |------|--------------|--------------------------------|
-| [Heating coils](heating-coils.md) | `colossal_reactors:heating_coils` | `data/colossal_reactors/load/*.json` |
-| [Reactor fuel](reactor-fuel.md) | `colossal_reactors:fuel` | `data/colossal_reactors/recipe/reactor/reactor_fuel.json` |
-| [Reactor coolant](reactor-coolant.md) | `colossal_reactors:coolant` | `data/colossal_reactors/recipe/reactor/reactor_coolant.json` |
-| [Reactor heat sinks](reactor-heat-sinks.md) | `colossal_reactors:heat_sinks` | `data/colossal_reactors/recipe/reactor/reactor_heat_sinks.json` |
+| [Heating coils](heating-coils) | `colossal_reactors:heating_coils` | `data/colossal_reactors/load/*.json` |
+| [Reactor fuel](reactor-fuel) | `colossal_reactors:fuel` | `data/colossal_reactors/recipe/reactor/reactor_fuel.json` |
+| [Reactor coolant](reactor-coolant) | `colossal_reactors:coolant` | `data/colossal_reactors/recipe/reactor/reactor_coolant.json` |
+| [Reactor heat sinks](reactor-heat-sinks) | `colossal_reactors:heat_sinks` | `data/colossal_reactors/recipe/reactor/reactor_heat_sinks.json` |
 
 Other `type` values handled under `recipe/` (same listener, not covered in this folder set): `colossal_reactors:melter_recipes`, `colossal_reactors:melter_heats`, `colossal_reactors:radiation_scrubber_catalysts` — see `ReactorDataReloadListener` and the corresponding loaders in source.
 
