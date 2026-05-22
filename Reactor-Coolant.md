@@ -34,7 +34,7 @@ Legacy key: `consumes_fluid_for_steam` (boolean) maps to `reduce_rf_production`.
 
 Only one coolant is active at a time (from fluid in INSERT ports).
 
-### Mekanism coolant (2.3.0.0.0)
+### Mekanism coolant (from **2.3.0.0.0**)
 
 Requires Mekanism and [gas port support](home#mekanism-chemical-integration-23000).
 
@@ -81,4 +81,4 @@ Merge: `coolant_id` is the map key.
 }
 ```
 
-The `mek_sodium` entry requires **2.3.0.0.0+** and Mekanism loaded.
+The `mek_sodium` entry is from **2.3.0.0.0** and requires Mekanism loaded.
