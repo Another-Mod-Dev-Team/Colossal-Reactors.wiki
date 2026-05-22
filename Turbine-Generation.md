@@ -1,8 +1,10 @@
 # Turbine generation (`colossal_reactors:turbine_generation`)
 
+> **From version 2.2.0.0.0.**
+
 Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListener`.
 
-Defines how a **turbine** converts incoming steam (fluid and/or Mek gas) into RF and optional condensate (water, Mek water vapor, etc.). Matched against fluid/gas in turbine INSERT ports.
+Defines how a **turbine** converts incoming steam into RF and optional condensate. Fluid steam on INSERT from **2.2.0.0.0**; Mek gas from **2.3.0.0.0** (see below).
 
 Builtin fallback: if no datapack entry loads, the mod applies internal defaults (`#c:steam`, mod steam fluid, Mek steam) and loads `data/colossal_reactors/recipe/turbine/turbine_generation.json` when missing from the scan.
 
@@ -19,9 +21,9 @@ Builtin fallback: if no datapack entry loads, the mod applies internal defaults 
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | `coolant_id` | string (Identifier) | yes | — | Unique id for this profile (JSON key name is historical; not reactor coolant). Default builtin id: `colossal_reactors:water`. |
-| `inputs` | array of strings | no | `["#c:steam"]` | Steam sources: fluid tag/id and/or Mek gas (`%mekanism:steam`). See [Home](home#material-selectors). |
-| `output` | string | no | `""` | Legacy single **liquid** output (condensate), e.g. `minecraft:water`. |
-| `outputs` | array of strings | no | from `output` | Liquid + gas outputs (e.g. `minecraft:water` and `%mekanism:water_vapor`). |
+| `inputs` | array of strings | no | `["#c:steam"]` | Steam fluid tag/id. See [Home](home#material-selectors). |
+| `output` | string | no | `""` | Single **liquid** condensate (e.g. `minecraft:water`). |
+| `outputs` | array of strings | no | from `output` | See [Mekanism](#mekanism-steam-and-condensate-23000) for liquid + gas. |
 | `rf_production` | double | no | config `turbine_default_rf_per_steam_mb` | **RF per mB steam** consumed (not per bucket). JEI may show per-bucket for readability (`× 1000`). |
 | `overwritable` | boolean | no | from file | If `false` on an existing non-overwritable definition, entry is skipped. |
 
@@ -29,9 +31,16 @@ Merge: `coolant_id` (generation id) is the map key; internal defaults are regist
 
 ## Simulation notes
 
-- Turbine controller picks the generation definition matching steam in ports (fluid tag/id or Mek chemical).
-- RF output scales with `rf_production`, rotor/blade geometry, and elec coil efficiency in the coil zone (see [Turbine Elec Coils](turbine-elec-coils)).
-- Extract ports emit liquid and/or gas according to `outputs` when Mekanism is present.
+- Turbine controller picks the generation definition matching steam in ports.
+- RF output scales with `rf_production`, rotor/blade geometry, and **coil efficiency** in the coil zone (see [Turbine Elec Coils](turbine-elec-coils#how-coil-efficiency-works)).
+
+### Mekanism steam and condensate (from **2.3.0.0.0**)
+
+Requires Mekanism and [gas port support](home#mekanism-chemical-integration-23000).
+
+- Add `%mekanism:steam` (or other `%` steam) to `inputs`.
+- Use `outputs` for liquid condensate + `%mekanism:water_vapor` (or other gas output).
+- EXTRACT ports emit gas when Mekanism is loaded.
 
 ## Reference code
 
@@ -60,3 +69,5 @@ Merge: `coolant_id` (generation id) is the map key; internal defaults are regist
   ]
 }
 ```
+
+Fluid-only `inputs` from **2.2.0.0.0**. `%mekanism:steam` and dual `outputs` from **2.3.0.0.0**.
