@@ -1,4 +1,4 @@
-# Radiation scrubber catalysts (`colossal_reactors:radiation_scrubber_catalysts`)
+## Radiation scrubber catalysts (`colossal_reactors:radiation_scrubber_catalysts`)
 
 ## When this datapack matters (important)
 
