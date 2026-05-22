@@ -18,9 +18,9 @@ Defines fuels accepted in reactor INSERT ports and consumed in fuel rods.
 |-------|------|----------|---------|-------------|
 | `fuel_id` | string (Identifier) | yes | — | Unique id for **fuel** stored in the controller / rods (consumption, RF curve, insert matching). |
 | `waste_id` | string (Identifier) | no | `fuel_id` | Unique id for the **waste buffer** (aggregated waste units). Lets several fuels share one waste pool. |
-| `inputs` | array of strings | no | `[fuel_id]` | Item tags/ids (`#c:ingots/uranium`). See [Home](home#material-selectors). |
-| `sub_type` | string | no | `item-item` | Input/output medium pairing (see below). |
-| `output` | string | no | `""` | **Physical** waste ejected from EXTRACT ports (item id or `%` chemical). |
+| `inputs` | array of strings | no | `[fuel_id]` | Accepted INSERT selectors; must match the **input** side of `sub_type`. See [Home](home#material-selectors). |
+| `sub_type` | string | no | `item-item` | `{input}-{output}` medium pair (see [sub_type](#sub_type)). |
+| `output` | string | no | `""` | EXTRACT selector; must match the **output** side of `sub_type`. |
 | `consume` | int | no | `1` | **Input** amount per fuel grant: items, mB gas, or mB fluid needed to grant `units_per_fuel` buffer units. |
 | `produce` | int | no | `1` | **Output** amount per waste grant: items or mB ejected per `units_per_waste` buffer units (twin of `consume` on the waste side). |
 | `units_per_fuel` | int | no | `1000` | Fuel buffer units granted per `consume` amount of input. |
@@ -56,27 +56,43 @@ Examples:
 
 When **`waste_id` is omitted**, it defaults to **`fuel_id`** (legacy behaviour). Explicit `waste_id` is recommended whenever the physical waste item is shared or when you want fuel accounting separate from waste accounting.
 
-**Shared waste example:** uranium and azurite both set `"waste_id": "colossal_reactors:nuclear_waste"` while keeping different `fuel_id` and `units_per_waste`. Waste from both fuels merges into one buffer; ejection still uses each definition’s `output` and `units_per_waste` when resolving that buffer (see below).
+**Shared waste example:** uranium and azurite both set `"waste_id": "colossal_reactors:nuclear_waste"` while keeping different `fuel_id` and `units_per_waste`. Waste from both fuels merges into one buffer; ejection still uses each definition’s `output`, `produce`, and `units_per_waste` when resolving that buffer (see below).
 
-### `sub_type` values (item fuel)
+### `sub_type`
 
-| Value | Meaning |
-|-------|---------|
-| `item-item` | Solid fuel in, solid waste out (default). |
+String with two halves separated by `-`:
 
-### Mekanism chemical fuel (2.3.0.0.0)
+```text
+{input_medium}-{output_medium}
+```
 
-Requires Mekanism and [gas port support](home#mekanism-chemical-integration-23000).
+Each half is one of **`item`**, **`fluid`**, or **`chemical`**. It tells the reactor which INSERT/EXTRACT port mode and selector shape to use for this fuel entry.
 
-| Field / value | Use |
-|---------------|-----|
-| `sub_type`: `chemical-chemical` | Gas fuel in, gas waste out. |
-| `inputs` with `%...` | Mek gas accepted on INSERT (e.g. `%mekanism:fissile_fuel`). |
-| `output` with `%...` | Chemical waste on EXTRACT (e.g. `%mekanism:spent_nuclear_waste`). |
-| `consume` | mB gas per `units_per_fuel` grant (e.g. `500` = 500 mB per grant). |
-| `produce` | mB gas per `units_per_waste` ejected (e.g. `500` = 500 mB per grant). |
+| Medium | INSERT / EXTRACT | Selectors in `inputs` / `output` |
+|--------|------------------|----------------------------------|
+| `item` | Solid slot | Item id or `#item_tag` (e.g. `#c:ingots/uranium`, `colossal_reactors:nuclear_waste`) |
+| `fluid` | Liquid tank | Fluid id or `#fluid_tag` (e.g. `minecraft:lava`, `#c:steam`) |
+| `chemical` | Gas tank (Mekanism) | `%namespace:chemical` (e.g. `%mekanism:fissile_fuel`). **2.3.0.0.0+**, Mek loaded — see [Home](home#mekanism-chemical-integration-23000). |
 
-Other `sub_type` strings containing `chemical` are parsed for mixed port modes on the same release.
+Default when omitted: **`item-item`** (solid fuel in, solid waste out).
+
+#### Common values
+
+| `sub_type` | Input | Output |
+|------------|-------|--------|
+| `item-item` | Items in INSERT (solid) | Items on EXTRACT (solid) |
+| `fluid-fluid` | Fluid mB in INSERT (liquid) | Fluid mB on EXTRACT (liquid) |
+| `chemical-chemical` | Mek gas mB in INSERT (gas) | Mek gas mB on EXTRACT (gas) |
+| `item-fluid` | Items in | Fluid out |
+| `item-chemical` | Items in | Gas out |
+| `fluid-item` | Fluid in | Items out |
+| `fluid-chemical` | Fluid in | Gas out |
+| `chemical-item` | Gas in | Items out |
+| `chemical-fluid` | Gas in | Fluid out |
+
+Any `{input}-{output}` combination is valid as long as `inputs` and `output` use selectors for those media. Mixed pairs route waste to the port type given by the **second** half (e.g. `fluid-fluid` ejects steam on the **liquid** EXTRACT path, not solid).
+
+`consume` / `produce` apply to the amount of the input/output medium per grant (1 item, 1 mB fluid, or 1 mB gas depending on `sub_type`).
 
 Merge: `fuel_id` is the map key; later files overwrite earlier definitions when allowed.
 
@@ -85,7 +101,7 @@ Merge: `fuel_id` is the map key; later files overwrite earlier definitions when 
 1. **Fuel and waste are separate stores.** Controller keeps `fuelEntries` (keyed by `fuel_id`) and `wasteEntries` (keyed by `waste_id`). Waste units are **never** auto-converted into fuel, even when `waste_id` equals `fuel_id`.
 2. **On burn**, consumed fuel units are credited to `def.wasteId()`, not `fuel_id` (unless they are the same by default).
 3. **On EXTRACT**, the mod resolves a fuel definition from the waste buffer key via `FuelLoader.getDefinitionForWasteBuffer(wasteId)` (matches any entry whose `waste_id` equals the buffer key). That definition supplies `output`, `produce`, `units_per_waste`, and chemical vs solid handling.
-4. **INSERT** only accepts real fuel inputs (`inputs` / chemical fuel); waste in ports is not pulled back into the fuel buffer.
+4. **INSERT** only accepts inputs matching the **input** medium of `sub_type`; waste in ports is not pulled back into the fuel buffer.
 
 ### Pack design notes
 
@@ -121,9 +137,7 @@ If you introduce explicit `waste_id` on fuels that previously defaulted to `fuel
       "fuel_id": "colossal_reactors:uranium",
       "waste_id": "colossal_reactors:nuclear_waste",
       "inputs": ["#c:ingots/uranium"],
-      "consume": 1,
       "output": "colossal_reactors:nuclear_waste",
-      "produce": 1,
       "units_per_fuel": 1000,
       "units_per_waste": 1000,
       "base_rf_per_tick": 400.0,
@@ -133,13 +147,22 @@ If you introduce explicit `waste_id` on fuels that previously defaulted to `fuel
       "fuel_id": "colossal_reactors:azurite",
       "waste_id": "colossal_reactors:nuclear_waste",
       "inputs": ["#c:ingots/azurite"],
-      "consume": 1,
       "output": "colossal_reactors:nuclear_waste",
-      "produce": 1,
       "units_per_fuel": 500,
       "units_per_waste": 1500,
       "base_rf_per_tick": 1000.0,
       "base_fuel_units_per_tick": 0.03
+    },
+    {
+      "fuel_id": "colossal_reactors:lava_debug",
+      "waste_id": "colossal_reactors:steam_debug",
+      "sub_type": "fluid-fluid",
+      "inputs": ["minecraft:lava"],
+      "output": "#c:steam",
+      "units_per_fuel": 1000,
+      "units_per_waste": 1000,
+      "base_rf_per_tick": 400.0,
+      "base_fuel_units_per_tick": 0.1
     },
     {
       "fuel_id": "colossal_reactors:mek_fissile",
@@ -158,4 +181,4 @@ If you introduce explicit `waste_id` on fuels that previously defaulted to `fuel
 }
 ```
 
-The `mek_fissile` entry requires **2.3.0.0.0+** and Mekanism loaded.
+`mek_fissile` (`chemical-chemical`) requires **2.3.0.0.0+** and Mekanism. Uranium/azurite omit `sub_type` → `item-item`.
