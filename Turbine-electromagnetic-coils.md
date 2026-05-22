@@ -1,4 +1,4 @@
-# Turbine elec coils (`colossal_reactors:elec_coils`)
+# Turbine electromagnetic coils (`colossal_reactors:elec_coils`)
 
 > **From version 2.2.0.0.0.**
 
