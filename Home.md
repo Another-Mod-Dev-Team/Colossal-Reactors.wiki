@@ -18,12 +18,12 @@ Reload in-game: `/reload` (vanilla datapack reload).
 
 Feature availability by **Colossal Reactors** release (NeoForge / Forge builds use the same semver):
 
-| Since | Features |
-|-------|----------|
-| **2.2.0.0.0** | **Turbine** multiblock, turbine resource ports, turbine builder, datapack types `colossal_reactors:turbine_generation` and `colossal_reactors:elec_coils`. Steam → RF via fluid inputs only (no Mek gas on turbine ports yet). |
-| **2.3.0.0.0** | **Mekanism chemical integration** on reactor and turbine resource ports: `%` selectors, gas tanks, `sub_type` / `chemical-chemical` fuel, coolant `outputs` (liquid + gas), turbine generation with Mek steam input and dual condensate outputs. **Reactor liquid handling** extended to match Mek-style fluids/gases on INSERT/EXTRACT/EJECT (same port model as Mekanism: solid / liquid / gas toggles). Requires Mekanism loaded for `%` selectors and gas I/O. |
+| From version | Features |
+|--------------|----------|
+| **2.2.0.0.0** | **Turbine** multiblock, turbine builder, datapack `colossal_reactors:turbine_generation` and `colossal_reactors:elec_coils` (steam → RF via **fluid** ports). Reactor fuel **`sub_type`**, **`consume`**, **`produce`**, and **`fluid`** sides on reactor resource ports (e.g. `fluid-fluid` fuel). |
+| **2.3.0.0.0** | **Mekanism** on reactor and turbine ports: `%` selectors, gas tanks, **`chemical`** in fuel `sub_type`, coolant `outputs` (liquid + gas), turbine Mek steam input and dual condensate `outputs`. Requires Mekanism loaded. |
 
-Pages below note **2.2.0.0.0** or **2.3.0.0.0** only where turbine or Mekanism chemical features apply.
+Pages below mark **from 2.2.0.0.0** or **from 2.3.0.0.0** only on those features.
 
 ## Material selectors
 
@@ -38,7 +38,7 @@ Used in `inputs`, `output`, and `outputs` across fuel, coolant, and turbine JSON
 - Reactor/turbine **liquid** ports use fluid selectors (`#` or plain fluid id).
 - Legacy single `output` still works for liquid-only.
 
-### Mekanism chemical integration (2.3.0.0.0)
+### Mekanism chemical integration (from **2.3.0.0.0**)
 
 Requires Mekanism loaded. Resource ports gain a **gas** tank and solid/liquid/gas toggles on EXTRACT/EJECT. Use `%` in datapack `inputs` / `output` / `outputs`. The `outputs` array (max one liquid + one gas): first non-`%` entry = liquid, first `%` entry = gas. Reactor INSERT/EXTRACT/EJECT accepts matching Mek fluids and chemicals per fuel/coolant definition.
 
@@ -53,7 +53,7 @@ Requires Mekanism loaded. Resource ports gain a **gas** tank and solid/liquid/ga
 | [Reactor Coolant](reactor-coolant) | `colossal_reactors:coolant` | `data/colossal_reactors/recipe/reactor/reactor_coolant.json` |
 | [Reactor Heat Sinks](reactor-heat-sinks) | `colossal_reactors:heat_sinks` | `data/colossal_reactors/recipe/reactor/reactor_heat_sinks.json` |
 
-### Turbine (**2.2.0.0.0+**)
+### Turbine (from **2.2.0.0.0**)
 
 | Page | `type` value | Typical location (mod builtin) |
 |------|--------------|--------------------------------|
