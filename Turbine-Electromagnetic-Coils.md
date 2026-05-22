@@ -1,4 +1,4 @@
-# Turbine elec coils (`colossal_reactors:elec_coils`)
+# Turbine Electromagnetic Coils (`colossal_reactors:elec_coils`)
 
 Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListener`.
 
