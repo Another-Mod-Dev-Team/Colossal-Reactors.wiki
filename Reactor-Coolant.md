@@ -19,7 +19,7 @@ Defines coolants for reactor INSERT ports: water/steam mode and RF modifiers.
 | `coolant_id` | string (Identifier) | yes | — | Unique id (e.g. `colossal_reactors:water`). |
 | `inputs` | array of strings | no | `[coolant_id]` | Fluid tags/ids (`#c:water`). |
 | `output` | string | no | `""` | Single **liquid** output id or tag (e.g. `#c:steam`). |
-| `outputs` | array of strings | no | from `output` | See [Mekanism coolant](#mekanism-coolant-23000) when using liquid + gas. |
+| `outputs` | array of strings | no | Only From 2.2.0.0.0 from `output` | See [Mekanism coolant](#mekanism-coolant-23000) when using liquid + gas. |
 | `rf_increment_percent` | int | no | `0` | RF multiplier = `1 + value/100`. |
 | `mb_decrement_percent` | int | no | `100` | Consumption divisor (`100` → factor `1.0`). |
 | `reduce_rf_production` | boolean | no | from `consumes_fluid_for_steam` legacy | Water-style mode: RF → steam conversion path. |
