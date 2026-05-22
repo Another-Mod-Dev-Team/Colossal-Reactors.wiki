@@ -1,6 +1,8 @@
-# Reactor coolant (`colossal_reactors:coolant`)
+#  Reactor coolant (`colossal_reactors:coolant`)
 
 Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListener`.
+
+Defines coolants for reactor INSERT ports: water/steam mode, RF modifiers, and (with Mekanism) liquid + gas output pairs.
 
 ## Root document
 
@@ -8,22 +10,29 @@ Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListene
 |-------|------|----------|-------------|
 | `type` | string | yes | Must be `colossal_reactors:coolant`. |
 | `entries` | array of objects | yes | One object per coolant definition. |
+| `overwritable` | boolean | no | Default for entries in this file. |
 
 ## Entry object (`entries[]`)
 
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | `coolant_id` | string (Identifier) | yes | — | Unique id (e.g. `colossal_reactors:water`). |
-| `inputs` | array of strings | no | `[coolant_id]` | Fluid tags or ids for port / matching (`#c:water`). |
-| `output` | string | no | `""` | Output fluid id or tag (e.g. `#c:steam`). |
-| `rf_increment_percent` | int | no | `0` | RF production modifier (percent semantics in `CoolantDefinition`). |
-| `mb_decrement_percent` | int | no | `100` | |
+| `inputs` | array of strings | no | `[coolant_id]` | Fluid tags/ids or Mek gas (`#c:water`, `%mekanism:sodium`). |
+| `output` | string | no | `""` | Legacy single **liquid** output id or tag (e.g. `#c:steam`). |
+| `outputs` | array of strings | no | from `output` | Up to one liquid + one gas output. First non-`%` = liquid, first `%` = gas. |
+| `rf_increment_percent` | int | no | `0` | RF multiplier = `1 + value/100`. |
+| `mb_decrement_percent` | int | no | `100` | Consumption divisor (`100` → factor `1.0`). |
 | `reduce_rf_production` | boolean | no | from `consumes_fluid_for_steam` legacy | Water-style mode: RF → steam conversion path. |
-| `rf_to_coolant_factor` | double | no | `0.45` | RF per mB coolant for steam conversion / stability. |
-| `steam_per_coolant` | double | no | `1.0` | Steam mB per mB coolant consumed. |
-| `overheating` | double | no | `1.0` | Thermal / stability channel when reactor unstability is enabled (see simulation). |
-| `output_color` | string or int | no | builtin steam tint | ARGB for output / steam display. |
+| `rf_to_coolant_factor` | double | no | `0.45` | Coolant mB consumed per 1 RF when in steam mode. |
+| `steam_per_coolant` | double | no | `1.0` | Steam mB produced per 1 mB coolant consumed. |
+| `overheating` | double | no | `1.0` | Stability / cooling strength when reactor instability is enabled. |
+| `fluid_color` | string or int | no | builtin water tint | **Legacy** — tanks now use the fluid's texture and tint (Mek-style). |
+| `output_color` | string or int | no | builtin steam tint | **Legacy** — same as above for output display. |
 | `overwritable` | boolean | no | from file | Same merge rule as fuel. |
+
+Legacy key: `consumes_fluid_for_steam` (boolean) maps to `reduce_rf_production`.
+
+Only one coolant is active at a time (from fluid/gas in INSERT ports).
 
 Merge: `coolant_id` is the map key.
 
@@ -33,7 +42,7 @@ Merge: `coolant_id` is the map key.
 - `net.unfamily.colossal_reactors.coolant.CoolantLoader`
 - `net.unfamily.colossal_reactors.coolant.CoolantDefinition`
 
-## Example (Default Datapack)
+## Example (default datapack)
 
 ```json
 {
@@ -43,6 +52,17 @@ Merge: `coolant_id` is the map key.
       "coolant_id": "colossal_reactors:water",
       "inputs": ["#c:water"],
       "output": "#c:steam",
+      "rf_increment_percent": 0,
+      "mb_decrement_percent": 100,
+      "reduce_rf_production": true,
+      "rf_to_coolant_factor": 0.45,
+      "steam_per_coolant": 1.0,
+      "overheating": 0.26
+    },
+    {
+      "coolant_id": "colossal_reactors:mek_sodium",
+      "inputs": ["#c:sodium", "%mekanism:sodium"],
+      "outputs": ["#c:superheated_sodium", "%mekanism:superheated_sodium"],
       "rf_increment_percent": 0,
       "mb_decrement_percent": 100,
       "reduce_rf_production": true,
