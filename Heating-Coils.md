@@ -1,4 +1,3 @@
-# Heating coils (`colossal_reactors:heating_coils`)
 
 Loaded from **`data/<namespace>/load/**/*.json`** by `LoadDataReloadListener`.
 
