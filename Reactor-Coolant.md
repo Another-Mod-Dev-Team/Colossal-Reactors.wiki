@@ -1,8 +1,10 @@
-#  Reactor coolant (`colossal_reactors:coolant`)
+# Reactor coolant (`colossal_reactors:coolant`)
+
+> **Mod version:** Fluid coolant (`#` / fluid ids), water→steam mode, and liquid EXTRACT are available in all documented releases. Mekanism chemical inputs (`%`), dual `outputs` (liquid + gas), gas ports, and extended reactor liquid/gas I/O require **Colossal Reactors 2.3.0.0.0** or newer. See [Home — Mod versions](home#mod-versions).
 
 Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListener`.
 
-Defines coolants for reactor INSERT ports: water/steam mode, RF modifiers, and (with Mekanism) liquid + gas output pairs.
+Defines coolants for reactor INSERT ports: water/steam mode, RF modifiers, and from **2.3.0.0.0** liquid + Mek gas output pairs on resource ports.
 
 ## Root document
 
@@ -17,9 +19,9 @@ Defines coolants for reactor INSERT ports: water/steam mode, RF modifiers, and (
 | Field | Type | Required | Default | Description |
 |-------|------|----------|---------|-------------|
 | `coolant_id` | string (Identifier) | yes | — | Unique id (e.g. `colossal_reactors:water`). |
-| `inputs` | array of strings | no | `[coolant_id]` | Fluid tags/ids or Mek gas (`#c:water`, `%mekanism:sodium`). |
+| `inputs` | array of strings | no | `[coolant_id]` | Fluid tags/ids (`#c:water`); Mek gas `%mekanism:sodium` (**2.3+**). |
 | `output` | string | no | `""` | Legacy single **liquid** output id or tag (e.g. `#c:steam`). |
-| `outputs` | array of strings | no | from `output` | Up to one liquid + one gas output. First non-`%` = liquid, first `%` = gas. |
+| `outputs` | array of strings | no | from `output` | Up to one liquid + one gas output (**2.3+**). First non-`%` = liquid, first `%` = gas. |
 | `rf_increment_percent` | int | no | `0` | RF multiplier = `1 + value/100`. |
 | `mb_decrement_percent` | int | no | `100` | Consumption divisor (`100` → factor `1.0`). |
 | `reduce_rf_production` | boolean | no | from `consumes_fluid_for_steam` legacy | Water-style mode: RF → steam conversion path. |
@@ -32,7 +34,7 @@ Defines coolants for reactor INSERT ports: water/steam mode, RF modifiers, and (
 
 Legacy key: `consumes_fluid_for_steam` (boolean) maps to `reduce_rf_production`.
 
-Only one coolant is active at a time (from fluid/gas in INSERT ports).
+Only one coolant is active at a time (from fluid in INSERT ports; fluid or Mek gas from **2.3.0.0.0**).
 
 Merge: `coolant_id` is the map key.
 
