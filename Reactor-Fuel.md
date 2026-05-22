@@ -18,7 +18,7 @@ Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListene
 | `units_per_fuel` | int | no | `1000` | Fuel units granted per one input item. |
 | `units_per_waste` | int | no | `units_per_fuel` | Units consumed per one waste item produced. |
 | `base_rf_per_tick` | double | no | `200.0` | Base RF production scaling input. |
-| `base_fuel_units_per_tick` | double | no | `0.03` | Base fuel consumption curve input. Greater Value consume more fuel, does not affect RF production |
+| `base_fuel_units_per_tick` | double | no | `0.03` | Base fuel consumption curve input. Greater Value consume more fuel, doesn't affect RF production |
 | `overwritable` | boolean | no | from file `overwritable` | If `false` on an **existing** definition that is already non-overwritable, datapack entry is skipped. |
 
 Merge: `fuel_id` is the map key; later files overwrite earlier definitions when allowed.
