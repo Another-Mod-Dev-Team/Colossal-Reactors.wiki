@@ -12,7 +12,18 @@ Java entry points:
 - `net.unfamily.colossal_reactors.datapack.LoadDataReloadListener`
 - `net.unfamily.colossal_reactors.datapack.ReactorDataReloadListener`
 
-Reload in-game: `/reload` (vanilla datapack reload) or `/colossal_reactors reload` where supported for external script folders.
+Reload in-game: `/reload` (vanilla datapack reload).
+
+## Mod versions
+
+Feature availability by **Colossal Reactors** release (NeoForge / Forge builds use the same semver):
+
+| Since | Features |
+|-------|----------|
+| **2.2.0.0.0** | **Turbine** multiblock, turbine resource ports, turbine builder, datapack types `colossal_reactors:turbine_generation` and `colossal_reactors:elec_coils`. Steam → RF via fluid inputs only (no Mek gas on turbine ports yet). |
+| **2.3.0.0.0** | **Mekanism chemical integration** on reactor and turbine resource ports: `%` selectors, gas tanks, `sub_type` / `chemical-chemical` fuel, coolant `outputs` (liquid + gas), turbine generation with Mek steam input and dual condensate outputs. **Reactor liquid handling** extended to match Mek-style fluids/gases on INSERT/EXTRACT/EJECT (same port model as Mekanism: solid / liquid / gas toggles). Requires Mekanism loaded for `%` selectors and gas I/O. |
+
+Pages below note **2.2.0.0.0** or **2.3.0.0.0** only where turbine or Mekanism chemical features apply.
 
 ## Material selectors
 
@@ -25,8 +36,11 @@ Used in `inputs`, `output`, and `outputs` across fuel, coolant, and turbine JSON
 | `%` | Mekanism **chemical** (gas) id or tag; requires Mekanism loaded | `%mekanism:steam`, `%mekanism:fissile_fuel` |
 
 - Reactor/turbine **liquid** ports use fluid selectors (`#` or plain fluid id).
-- With Mekanism, resource ports expose a **gas** tank; use `%` selectors for chemical input/output.
-- `outputs` array (max one liquid + one gas): first non-`%` entry = liquid output, first `%` entry = gas output. Legacy single `output` still works for liquid-only.
+- Legacy single `output` still works for liquid-only.
+
+### Mekanism chemical integration (2.3.0.0.0)
+
+Requires Mekanism loaded. Resource ports gain a **gas** tank and solid/liquid/gas toggles on EXTRACT/EJECT. Use `%` in datapack `inputs` / `output` / `outputs`. The `outputs` array (max one liquid + one gas): first non-`%` entry = liquid, first `%` entry = gas. Reactor INSERT/EXTRACT/EJECT accepts matching Mek fluids and chemicals per fuel/coolant definition.
 
 ## Index
 
@@ -39,7 +53,7 @@ Used in `inputs`, `output`, and `outputs` across fuel, coolant, and turbine JSON
 | [Reactor Coolant](reactor-coolant) | `colossal_reactors:coolant` | `data/colossal_reactors/recipe/reactor/reactor_coolant.json` |
 | [Reactor Heat Sinks](reactor-heat-sinks) | `colossal_reactors:heat_sinks` | `data/colossal_reactors/recipe/reactor/reactor_heat_sinks.json` |
 
-### Turbine
+### Turbine (**2.2.0.0.0+**)
 
 | Page | `type` value | Typical location (mod builtin) |
 |------|--------------|--------------------------------|
