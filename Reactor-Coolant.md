@@ -1,7 +1,5 @@
 # Reactor coolant (`colossal_reactors:coolant`)
 
-> **Mod version:** Fluid coolant (`#` / fluid ids), water→steam mode, and liquid EXTRACT are available in all documented releases. Mekanism chemical inputs (`%`), dual `outputs` (liquid + gas), gas ports, and extended reactor liquid/gas I/O require **Colossal Reactors 2.3.0.0.0** or newer. See [Home — Mod versions](home#mod-versions).
-
 Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListener`.
 
 Defines coolants for reactor INSERT ports: water/steam mode, RF modifiers, and from **2.3.0.0.0** liquid + Mek gas output pairs on resource ports.
