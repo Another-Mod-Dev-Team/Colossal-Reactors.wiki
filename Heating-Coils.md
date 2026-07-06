@@ -64,7 +64,7 @@ Requires **Mekanism** at runtime. Uses Mek gas/chemical types (not NeoForge flui
 | `activation` | int | mB threshold for activation. |
 | `substain` | int | Sustain rate (**JSON key is `substain`**, matches loader). |
 
-> Mekanism `chemical` / gas support for heating coils is available from **`2.3.1.0.1`** (It was glitchy before; I apologise for that).
+> Mekanism `chemical` / gas support for heating coils is available from **`2.3.1.0.1`** (It was broken by a bug before; I apologise for that).
 
 ### `burnable`
 Burnable is a special type of item. Can burn any burnable items.
