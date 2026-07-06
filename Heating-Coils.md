@@ -54,6 +54,18 @@ Each element of `consume` is an object that may contain **one or more** of these
 | `activation` | int | RF for activation. |
 | `substain` | int | RF per tick sustain. |
 
+### `chemical` (Mekanism)
+
+Requires **Mekanism** at runtime. Uses Mek gas/chemical types (not NeoForge fluids).
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | string | Mek chemical id with `%` prefix (e.g. `%mekanism:steam`). |
+| `activation` | int | mB threshold for activation. |
+| `substain` | int | Sustain rate (**JSON key is `substain`**, matches loader). |
+
+> Mekanism `chemical` / gas support for heating coils is available from **`2.3.1.0.1`** (It was glitchy before; I apologise for that).
+
 ### `burnable`
 Burnable is a special type of item. Can burn any burnable items.
 
@@ -91,6 +103,13 @@ If no coils load from datapacks, or the builtin file is missing from the scan, t
         {
           "fluid":{
             "id": "#c:steam",
+            "activation": 10000,
+            "substain": 100
+          }
+        },
+        {
+          "chemical": {
+            "id": "%mekanism:steam",
             "activation": 10000,
             "substain": 100
           }
