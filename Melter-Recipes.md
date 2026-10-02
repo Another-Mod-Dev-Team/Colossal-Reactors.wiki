@@ -1,6 +1,6 @@
 # Melter recipes (`colossal_reactors:melter_recipes`)
 
-Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListener` (same scan as reactor fuel/coolant; path is free under `recipe/`).
+Loaded from **`data/<namespace>/recipe/**/*.json`** as `colossal_reactors:melter_recipes` recipes. Applied at reload by `ColossalRecipeData` from `RecipeManager` (**from 2.4.0.0.0**; path is free under `recipe/`).
 
 ## Root document
 
@@ -37,7 +37,7 @@ Recipes are stored in a **list**; order is the order files are merged and entrie
 
 ## Reference code
 
-- `net.unfamily.colossal_reactors.datapack.ReactorDataReloadListener`
+- `net.unfamily.colossal_reactors.crafting.ColossalRecipeData`
 - `net.unfamily.colossal_reactors.melter.MelterRecipesLoader`
 - `net.unfamily.colossal_reactors.melter.MelterRecipe`
 

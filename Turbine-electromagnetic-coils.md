@@ -2,7 +2,7 @@
 
 > **From version 2.2.0.0.0.**
 
-Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListener`.
+Loaded from **`data/<namespace>/recipe/**/*.json`** as `colossal_reactors:elec_coils` recipes. Applied at reload by `ColossalRecipeData` from `RecipeManager` (**from 2.4.0.0.0**).
 
 Defines which blocks placed in the turbine **coil zone** (the hollow ring around the rotor, between blades and casing) count as electromagnetic coil material and how much they contribute to **coil efficiency** — a direct multiplier on RF output.
 
@@ -98,7 +98,7 @@ Merge: entries are **appended** in file scan order unless `overwrite` clears the
 
 ## Reference code
 
-- `net.unfamily.colossal_reactors.datapack.ReactorDataReloadListener`
+- `net.unfamily.colossal_reactors.crafting.ColossalRecipeData`
 - `net.unfamily.colossal_reactors.turbine.ElecCoilLoader`
 - `net.unfamily.colossal_reactors.turbine.ElecCoilDefinition`
 - `net.unfamily.colossal_reactors.turbine.TurbineValidation` (coil efficiency aggregation)

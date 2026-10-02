@@ -1,6 +1,6 @@
 # Melter heats (`colossal_reactors:melter_heats`)
 
-Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListener`
+Loaded from **`data/<namespace>/recipe/**/*.json`** as `colossal_reactors:melter_heats` recipes. Applied at reload by `ColossalRecipeData` from `RecipeManager` (**from 2.4.0.0.0**)
 
 ## Root document
 
@@ -38,7 +38,7 @@ All parsed entries from all `melter_heats` files are **appended** to one list (`
 
 ## Reference code
 
-- `net.unfamily.colossal_reactors.datapack.ReactorDataReloadListener`
+- `net.unfamily.colossal_reactors.crafting.ColossalRecipeData`
 - `net.unfamily.colossal_reactors.melter.MelterHeatsLoader`
 - `net.unfamily.colossal_reactors.melter.MelterHeatEntry`
 

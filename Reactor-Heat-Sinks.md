@@ -1,6 +1,8 @@
 # Reactor heat sinks (`colossal_reactors:heat_sinks`)
 
-Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListener`.
+Loaded from **`data/<namespace>/recipe/**/*.json`** as `colossal_reactors:heat_sinks` recipes. Applied at reload by `ColossalRecipeData` from `RecipeManager` (**from 2.4.0.0.0**).
+
+**Simulation (from 2.4.0.0.0):** non-adjacent heat sink cells contribute at a capped count of at most **4 × fuel rod count** in reactor simulation (adjacent cells are unaffected by this cap).
 
 ## Root document
 
@@ -33,7 +35,7 @@ Merge: entries are **appended** in file scan order unless `overwrite` clears the
 
 ## Reference code
 
-- `net.unfamily.colossal_reactors.datapack.ReactorDataReloadListener`
+- `net.unfamily.colossal_reactors.crafting.ColossalRecipeData`
 - `net.unfamily.colossal_reactors.heatsink.HeatSinkLoader`
 - `net.unfamily.colossal_reactors.heatsink.HeatSinkDefinition`
 

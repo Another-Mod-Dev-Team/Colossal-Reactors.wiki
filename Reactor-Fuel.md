@@ -1,6 +1,6 @@
 # Reactor fuel (`colossal_reactors:fuel`)
 
-Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListener` (any subdirectory under `recipe/` is scanned).
+Loaded from **`data/<namespace>/recipe/**/*.json`** as `colossal_reactors:fuel` recipes. Applied at reload by `ColossalRecipeData` from `RecipeManager` (**from 2.4.0.0.0**; any subdirectory under `recipe/` is valid).
 
 Defines fuels accepted in reactor INSERT ports and consumed in fuel rods.
 
@@ -123,7 +123,7 @@ If you introduce explicit `waste_id` on fuels that previously defaulted to `fuel
 
 ## Reference code
 
-- `net.unfamily.colossal_reactors.datapack.ReactorDataReloadListener`
+- `net.unfamily.colossal_reactors.crafting.ColossalRecipeData`
 - `net.unfamily.colossal_reactors.fuel.FuelLoader` — parsing, `getDefinitionForWasteBuffer`
 - `net.unfamily.colossal_reactors.fuel.FuelDefinition`
 - `net.unfamily.colossal_reactors.reactor.ReactorSimulation` — burn → `wasteId`, EXTRACT push

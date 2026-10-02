@@ -1,6 +1,6 @@
 # Reactor coolant (`colossal_reactors:coolant`)
 
-Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListener`.
+Loaded from **`data/<namespace>/recipe/**/*.json`** as `colossal_reactors:coolant` recipes. Applied at reload by `ColossalRecipeData` from `RecipeManager` (**from 2.4.0.0.0**).
 
 Defines coolants for reactor INSERT ports: water/steam mode and RF modifiers.
 
@@ -34,7 +34,7 @@ Legacy key: `consumes_fluid_for_steam` (boolean) maps to `reduce_rf_production`.
 
 Only one coolant is active at a time (from fluid in INSERT ports).
 
-### Mekanism coolant (from **2.3.0.0.0**)
+### Mekanism coolant (from **2.3.0.0.0**, **MC 1.21.1 line only**)
 
 Requires Mekanism and [gas port support](home#mekanism-chemical-integration-23000).
 
@@ -45,7 +45,7 @@ Merge: `coolant_id` is the map key.
 
 ## Reference code
 
-- `net.unfamily.colossal_reactors.datapack.ReactorDataReloadListener`
+- `net.unfamily.colossal_reactors.crafting.ColossalRecipeData`
 - `net.unfamily.colossal_reactors.coolant.CoolantLoader`
 - `net.unfamily.colossal_reactors.coolant.CoolantDefinition`
 

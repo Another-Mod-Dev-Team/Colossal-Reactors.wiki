@@ -2,9 +2,9 @@
 
 > **From version 2.2.0.0.0.**
 
-Loaded from **`data/<namespace>/recipe/**/*.json`** by `ReactorDataReloadListener`.
+Loaded from **`data/<namespace>/recipe/**/*.json`** as `colossal_reactors:turbine_generation` recipes. Applied at reload by `ColossalRecipeData` from `RecipeManager` (**from 2.4.0.0.0**).
 
-Defines how a **turbine** converts incoming steam into RF and optional condensate. Fluid steam on INSERT from **2.2.0.0.0**; Mek gas from **2.3.0.0.0** (see below).
+Defines how a **turbine** converts incoming steam into RF and optional condensate. Fluid steam on INSERT from **2.2.0.0.0**; Mek gas from **2.3.0.0.0** on the **MC 1.21.1 line only** (see below).
 
 Builtin fallback: if no datapack entry loads, the mod applies internal defaults (`#c:steam`, mod steam fluid, Mek steam) and loads `data/colossal_reactors/recipe/turbine/turbine_generation.json` when missing from the scan.
 
@@ -34,7 +34,7 @@ Merge: `coolant_id` (generation id) is the map key; internal defaults are regist
 - Turbine controller picks the generation definition matching steam in ports.
 - RF output scales with `rf_production`, rotor/blade geometry, and **coil efficiency** in the coil zone (see [Turbine Elec Coils](turbine-elec-coils#how-coil-efficiency-works)).
 
-### Mekanism steam and condensate (from **2.3.0.0.0**)
+### Mekanism steam and condensate (from **2.3.0.0.0**, **MC 1.21.1 line only**)
 
 Requires Mekanism and [gas port support](home#mekanism-chemical-integration-23000).
 
@@ -44,7 +44,7 @@ Requires Mekanism and [gas port support](home#mekanism-chemical-integration-2300
 
 ## Reference code
 
-- `net.unfamily.colossal_reactors.datapack.ReactorDataReloadListener`
+- `net.unfamily.colossal_reactors.crafting.ColossalRecipeData`
 - `net.unfamily.colossal_reactors.turbine.TurbineGenerationLoader`
 - `net.unfamily.colossal_reactors.turbine.TurbineGenerationDefinition`
 - `net.unfamily.colossal_reactors.turbine.TurbineSimulation`

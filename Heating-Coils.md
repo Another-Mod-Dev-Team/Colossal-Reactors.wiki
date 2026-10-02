@@ -1,5 +1,7 @@
 
-Loaded from **`data/<namespace>/load/**/*.json`** by `LoadDataReloadListener`.
+> **From 2.4.0.0.0:** primary path is **`data/<namespace>/recipe/**/*.json`** as `colossal_reactors:heating_coils` recipes (`entries` array after bundle split, or legacy top-level `coils`). Applied via `ColossalRecipeData` / `RecipeManager`. **`data/<namespace>/load/**/*.json`** is still scanned for **retrocompat** and merged on reload.
+
+Loaded from **`recipe/`** (and legacy **`load/`**) as above.
 
 ## Important Notes
 Every time a heating coil is declared, it will create new blocks and therefore requires a full restart of MC.
@@ -13,7 +15,8 @@ This has been designed to allow them to be easily integrated with other mods tha
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `type` | string | yes | Must be `colossal_reactors:heating_coils`. |
-| `coils` | array of objects | yes | One object per coil definition. |
+| `coils` | array of objects | yes* | One object per coil definition (*legacy root key; prefer `entries` in `recipe/` files from **2.4**). |
+| `entries` | array of objects | yes* | Same as `coils` when using native recipe bundles (**from 2.4.0.0.0**). |
 
 ## Coil object
 
@@ -76,13 +79,12 @@ Empty consume entries are skipped. An option with no recognized sub-blocks is dr
 
 ## Builtin fallback
 
-If no coils load from datapacks, or the builtin file is missing from the scan, the listener loads:
-
-`data/colossal_reactors/load/heating_coils.json`
+If no coils load from datapacks, the mod falls back to the builtin jar file ( **`recipe/heating_coils.json` first**, then legacy **`load/heating_coils.json`** ).
 
 ## Reference code
 
-- `net.unfamily.colossal_reactors.datapack.LoadDataReloadListener`
+- `net.unfamily.colossal_reactors.crafting.ColossalRecipeData`
+- `net.unfamily.colossal_reactors.datapack.LoadDataReloadListener` (legacy `load/` merge)
 - `net.unfamily.colossal_reactors.heatingcoil.HeatingCoilLoader`
 - `net.unfamily.colossal_reactors.heatingcoil.HeatingCoilDefinition`
 

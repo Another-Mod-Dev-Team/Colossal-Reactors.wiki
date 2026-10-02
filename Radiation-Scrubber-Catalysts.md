@@ -12,9 +12,9 @@ Additionally, **`ENABLE_RADIATION_MANAGEMENT`** must be **`true`** in the Coloss
 
 ## Path and loader
 
-- **Path:** `data/<namespace>/recipe/**/*.json` (same global `recipe/` scan as fuel, melter, etc.).
-- **Listener:** `ReactorDataReloadListener` → `RadiationScrubberCatalystsLoader.parseFromRoot` / `applyLoaded`.
-- **Builtin fallback:** if nothing loads, the listener can pull `data/colossal_reactors/recipe/radiation_scrubber_catalysts.json` (see listener source).
+- **Path:** `data/<namespace>/recipe/**/*.json` as `colossal_reactors:radiation_scrubber_catalysts` recipes (**from 2.4.0.0.0**, same `recipe/` pipeline as fuel, melter, etc.).
+- **Loader:** `ColossalRecipeData` → `RadiationScrubberCatalystsLoader.parseFromRoot` / `applyLoaded`.
+- **Builtin fallback:** if nothing loads from `RecipeManager`, see mod jar `data/colossal_reactors/recipe/radiation_scrubber_catalysts.json`.
 
 ## Root document
 
@@ -28,7 +28,7 @@ Additionally, **`ENABLE_RADIATION_MANAGEMENT`** must be **`true`** in the Coloss
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `catalysts` | array of strings | no | Item ids or `#item_tags` accepted as catalyst in the scrubber slot. Strings are trimmed and appended to the global list. |
-| `mult` | int | no | Radiation removal effectiveness: **last non-negative value in file scan order wins** (listener stores `radiationScrubberMult`; see `ReactorDataReloadListener`). Used as multiplier with base removal in `RadiationScrubberBlockEntity`. |
+| `mult` | int | no | Radiation removal effectiveness: **last non-negative value in recipe merge order wins** (`ColossalRecipeData` stores `radiationScrubberMult`). Used as multiplier with base removal in `RadiationScrubberBlockEntity`. |
 | `gas_mult` | int | no | Gas destruction multiplier when a catalyst is present; **last value ≥ 1 wins**, else default `1`. |
 
 Loader javadoc: multiple files/entries merge — **catalysts concatenated**, **last `mult` / `gas_mult` wins** for the numeric globals.
