@@ -17,7 +17,7 @@ Reload in-game: `/reload` (vanilla datapack reload).
 
 ## Recipe ids (KubeJS / viewers) — from **2.4.0.0.0**
 
-Iskandert Library splits each Colossal bundle file into **one RecipeManager entry per array element** before KubeJS (and similar mods) process recipes. JEI copy-id, EMI/REI display ids, and script removes use **the same holder id**.
+Builtin Colossal datapacks may still ship **one bundle file** with an `entries` / `valid_blocks` / heating-coil list. Iskandert Library expands each array element into **one RecipeManager entry** so KubeJS, JEI, EMI, and REI share the same progressive holder id (NeoForge **26**: `ModifyRecipeJsonsEvent`; **1.21.1**: in-memory recipe bridge pack, no `RecipeManager` mixin).
 
 | Bundle key in JSON | Used by | Child RecipeManager id |
 |--------------------|---------|------------------------|

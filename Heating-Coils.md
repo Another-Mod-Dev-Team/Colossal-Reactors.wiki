@@ -9,7 +9,7 @@ Iskandert Library expands each coil’s `consume` array into **one RecipeManager
 
 `<namespace>:heating_coils_<coilPath>_<optionIndex>`
 
-Examples (builtin `recipe/heating_coils.json`):
+Examples (builtin bundle `recipe/heating_coils.json`, expanded to progressive RecipeManager ids):
 
 | Coil `id` | Option index | RecipeManager id |
 |-----------|--------------|------------------|
