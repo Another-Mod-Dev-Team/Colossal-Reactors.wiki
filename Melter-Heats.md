@@ -2,12 +2,21 @@
 
 Loaded from **`data/<namespace>/recipe/**/*.json`** as `colossal_reactors:melter_heats` recipes. Applied at reload by `ColossalRecipeData` from `RecipeManager` (**from 2.4.0.0.0**)
 
+## RecipeManager / KubeJS / viewer ids (from **2.4.0.0.0**)
+
+Iskandert Library treats `valid_blocks` as a bundle array and registers **one RecipeManager entry per heat object**:
+
+`<namespace>:<filePath>_<index>`
+
+Example: parent file `colossal_reactors:melter/melter_heats` → `colossal_reactors:melter/melter_heats_0`, `_1`, …  
+Those ids are what KubeJS remove/replace and JEI/EMI/REI show. Gameplay still appends every entry into one heat list (`MelterHeatsLoader.applyLoaded`).
+
 ## Root document
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `type` | string | yes | Must be `colossal_reactors:melter_heats`. |
-| `valid_blocks` | array of objects | yes | Each object is one **heat entry** (name is historical: entries can target fluids too). |
+| `valid_blocks` | array of objects | yes | Each object is one **heat entry** (name is historical: entries can target fluids too). Bundle-split into progressive RecipeManager children (see above). |
 
 ## Heat entry object (`valid_blocks[]`)
 

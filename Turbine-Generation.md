@@ -4,6 +4,8 @@
 
 Loaded from **`data/<namespace>/recipe/**/*.json`** as `colossal_reactors:turbine_generation` recipes. Applied at reload by `ColossalRecipeData` from `RecipeManager` (**from 2.4.0.0.0**).
 
+**Recipe ids:** each `entries[]` element becomes a progressive RecipeManager holder (`<filePath>_<index>`). Liquid/gas viewer cards for the same entry share that id. See [Home → Recipe ids](home#recipe-ids-kubejs--viewers--from-24000).
+
 Defines how a **turbine** converts incoming steam into RF and optional condensate. Fluid steam on INSERT from **2.2.0.0.0**; Mek gas from **2.3.0.0.0** on the **MC 1.21.1 line only** (see below).
 
 Builtin fallback: if no datapack entry loads, the mod applies internal defaults (`#c:steam`, mod steam fluid, Mek steam) and loads `data/colossal_reactors/recipe/turbine/turbine_generation.json` when missing from the scan.

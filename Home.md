@@ -1,6 +1,6 @@
 # Colossal Reactors PackDev Documentation
 
-From **2.4.0.0.0**, Colossal datapack JSON is registered as native Minecraft **RecipeType** entries under `data/<namespace>/recipe/**/*.json`. On reload, `ColossalRecipeData` reads `RecipeManager` and applies definitions into runtime loaders (gameplay, JEI, EMI, REI, KubeJS recipe schemas).
+From **2.4.0.0.0**, Colossal datapack JSON is registered as native Minecraft **RecipeType** entries under `data/<namespace>/recipe/**/*.json`. On reload, `ColossalRecipeData` reads `RecipeManager` and applies definitions into runtime loaders (gameplay, JEI, EMI, REI).
 
 | Source | Path | Purpose |
 |--------|------|---------|
@@ -15,6 +15,28 @@ Java entry points:
 
 Reload in-game: `/reload` (vanilla datapack reload).
 
+## Recipe ids (KubeJS / viewers) — from **2.4.0.0.0**
+
+Iskandert Library splits each Colossal bundle file into **one RecipeManager entry per array element** before KubeJS (and similar mods) process recipes. JEI copy-id, EMI/REI display ids, and script removes use **the same holder id**.
+
+| Bundle key in JSON | Used by | Child RecipeManager id |
+|--------------------|---------|------------------------|
+| `entries` / `recipes` / `sources` | fuel, coolant, heat_sinks, turbine_generation, elec_coils, melter_recipes, radiation_scrubber_catalysts, heating coil list | `<namespace>:<filePath>_<index>` — e.g. parent `colossal_reactors:reactor/reactor_fuel` → `colossal_reactors:reactor/reactor_fuel_0` |
+| `valid_blocks` | melter_heats | same progressive pattern — e.g. `colossal_reactors:melter/melter_heats_0` |
+| heating coil `consume[]` (after coil split) | heating_coils | `<namespace>:heating_coils_<coilPath>_<optionIndex>` — e.g. `colossal_reactors:heating_coils_heating_coil_energy_0` |
+
+KubeJS example:
+
+```js
+ServerEvents.recipes(event => {
+  event.remove({ id: 'colossal_reactors:reactor/reactor_fuel_0' })
+  event.remove({ id: 'colossal_reactors:heating_coils_heating_coil_energy_0' })
+  event.remove({ id: 'colossal_reactors:melter/melter_heats_0' })
+})
+```
+
+In JEI / EMI / REI, enable advanced tooltips and copy the recipe id from the Colossal category card — it matches the RecipeManager key above. Do **not** invent path segments such as `/gas` or `/liquid`; liquid and gas display cards for the same datapack entry share that one progressive id.
+
 ## Required mods (from **2.4.0.0.0**)
 
 | Mod id | Minimum version | Notes |
@@ -23,7 +45,7 @@ Reload in-game: `/reload` (vanilla datapack reload).
 | `another_config_manager` | 1.0.0.0.0 | **ACM** — in-game config browser (required). |
 | `fusion` | 1.2.0 | Reactor glass / casing connected textures (unchanged). |
 
-Optional clients: **JEI** (both lines); **EMI** and **REI** on the **1.21.1** line (no public EMI NeoForge 26.x artifact yet — REI helpers on 26 are prepared but not compiled until EMI/REI APIs ship). GuideME optional. Mekanism port integration depends on the Minecraft/NeoForge line (below).
+Optional clients: **JEI**, **EMI**, and **REI** (both MC lines when the viewer mod is present). GuideME optional. Mekanism port integration depends on the Minecraft/NeoForge line (below).
 
 ## Mod versions
 
@@ -33,7 +55,7 @@ Feature availability by **Colossal Reactors** release (NeoForge builds; semver i
 |--------------|----------|
 | **2.2.0.0.0** | **Turbine** multiblock, turbine builder, datapack `colossal_reactors:turbine_generation` and `colossal_reactors:elec_coils` (steam → RF via **fluid** ports). Reactor fuel **`sub_type`**, **`consume`**, **`produce`**, and **`fluid`** sides on reactor resource ports (e.g. `fluid-fluid` fuel). |
 | **2.3.0.0.0** | **Mekanism** on reactor and turbine ports: `%` selectors, gas tanks, **`chemical`** in fuel `sub_type`, coolant `outputs` (liquid + gas), turbine Mek steam input and dual condensate `outputs`. Requires Mekanism loaded (**1.21.1 line only** — see below). |
-| **2.4.0.0.0** | **Native datapack RecipeTypes** under `recipe/` (KubeJS recipe schemas shipped in mod). **Iskandert Library ≥ 1.12.0.1.0** and **ACM** required. **EMI / REI** for Colossal recipe types on **1.21.1** (alongside JEI; JEI + vanilla recipe sync on **26.1.2**). Reactor and turbine **builder simulators** show **consumption / production ratio**. Reactor simulation **caps non-adjacent heat sink** contribution at **4× rod count**. **Heating coils** canonical in `recipe/` (`entries` bundle); **`load/` retrocompat** on reload (new coil ids still need a full game restart for blocks). |
+| **2.4.0.0.0** | **Native datapack RecipeTypes** under `recipe/` with Library progressive holder ids shared by KubeJS / JEI / EMI / REI. **Iskandert Library** (versions above) and **ACM** required. **EMI / REI / JEI** for Colossal recipe types on both lines. Reactor and turbine **builder simulators** show **consumption / production ratio**. Reactor simulation **caps non-adjacent heat sink** contribution at **4× rod count**. **Heating coils** canonical in `recipe/` (`entries` bundle); **`load/` retrocompat** on reload (new coil ids still need a full game restart for blocks). Melter progress bar opens melter recipes in the active viewer. |
 
 Pages below mark **from 2.2.0.0.0**, **from 2.3.0.0.0**, or **from 2.4.0.0.0** only on those features.
 
@@ -85,4 +107,4 @@ On the **1.21.1** line: resource ports gain a **gas** tank and solid/liquid/gas 
 |------|--------------|--------------------------------|
 | [Melter Recipes](melter-recipes) | `colossal_reactors:melter_recipes` | `data/colossal_reactors/recipe/melter/melter_recipes.json` |
 | [Melter Heats](melter-heats) | `colossal_reactors:melter_heats` | `data/colossal_reactors/recipe/melter/melter_heats.json` |
-| [Radiation Scrubber Catalysts](radiation-scrubber-catalysts) | `colossal_reactors:radiation_scrubber_catalysts` | `data/colossal_reactors/recipe/colossal_reactors:radiation_scrubber_catalysts.json` |
+| [Radiation Scrubber Catalysts](radiation-scrubber-catalysts) | `colossal_reactors:radiation_scrubber_catalysts` | `data/colossal_reactors/recipe/radiation_scrubber_catalysts.json` |

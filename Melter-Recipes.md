@@ -2,6 +2,10 @@
 
 Loaded from **`data/<namespace>/recipe/**/*.json`** as `colossal_reactors:melter_recipes` recipes. Applied at reload by `ColossalRecipeData` from `RecipeManager` (**from 2.4.0.0.0**; path is free under `recipe/`).
 
+**Recipe ids:** each `entries[]` element becomes a progressive RecipeManager holder (`<filePath>_<index>`). Same id for KubeJS / JEI / EMI / REI — see [Home → Recipe ids](home#recipe-ids-kubejs--viewers--from-24000).
+
+**GUI (from 2.4.0.0.0):** left-click the melter progress bar opens melter recipes in the active recipe viewer (JEI / EMI / REI).
+
 ## Root document
 
 | Field | Type | Required | Description |

@@ -4,6 +4,8 @@
 
 Loaded from **`data/<namespace>/recipe/**/*.json`** as `colossal_reactors:elec_coils` recipes. Applied at reload by `ColossalRecipeData` from `RecipeManager` (**from 2.4.0.0.0**).
 
+**Recipe ids:** each `entries[]` element becomes a progressive RecipeManager holder (`<filePath>_<index>`). Same id for KubeJS / JEI / EMI / REI — see [Home → Recipe ids](home#recipe-ids-kubejs--viewers--from-24000).
+
 Defines which blocks placed in the turbine **coil zone** (the hollow ring around the rotor, between blades and casing) count as electromagnetic coil material and how much they contribute to **coil efficiency** — a direct multiplier on RF output.
 
 Builtin fallback: `data/colossal_reactors/recipe/turbine/elec_coils.json` is loaded when the scan finds no coils or misses the builtin file.

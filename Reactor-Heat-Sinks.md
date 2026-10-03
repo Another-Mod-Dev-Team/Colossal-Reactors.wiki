@@ -2,6 +2,8 @@
 
 Loaded from **`data/<namespace>/recipe/**/*.json`** as `colossal_reactors:heat_sinks` recipes. Applied at reload by `ColossalRecipeData` from `RecipeManager` (**from 2.4.0.0.0**).
 
+**Recipe ids:** each `entries[]` element becomes a progressive RecipeManager holder (`<filePath>_<index>`). Same id for KubeJS / JEI / EMI / REI — see [Home → Recipe ids](home#recipe-ids-kubejs--viewers--from-24000).
+
 **Simulation (from 2.4.0.0.0):** non-adjacent heat sink cells contribute at a capped count of at most **4 × fuel rod count** in reactor simulation (adjacent cells are unaffected by this cap).
 
 ## Root document

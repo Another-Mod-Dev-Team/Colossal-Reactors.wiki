@@ -2,6 +2,8 @@
 
 Loaded from **`data/<namespace>/recipe/**/*.json`** as `colossal_reactors:fuel` recipes. Applied at reload by `ColossalRecipeData` from `RecipeManager` (**from 2.4.0.0.0**; any subdirectory under `recipe/` is valid).
 
+**Recipe ids:** each `entries[]` element becomes a progressive RecipeManager holder (`<filePath>_<index>`). Same id for KubeJS / JEI / EMI / REI — see [Home → Recipe ids](home#recipe-ids-kubejs--viewers--from-24000).
+
 Defines fuels accepted in reactor INSERT ports and consumed in fuel rods.
 
 **From 2.2.0.0.0:** `sub_type`, `consume`, `produce`, and any `fluid` medium on ports. **From 2.3.0.0.0:** `chemical` in `sub_type` and `%` selectors ([Home](home#mekanism-chemical-integration-23000)).

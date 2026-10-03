@@ -15,6 +15,7 @@ Additionally, **`ENABLE_RADIATION_MANAGEMENT`** must be **`true`** in the Coloss
 - **Path:** `data/<namespace>/recipe/**/*.json` as `colossal_reactors:radiation_scrubber_catalysts` recipes (**from 2.4.0.0.0**, same `recipe/` pipeline as fuel, melter, etc.).
 - **Loader:** `ColossalRecipeData` → `RadiationScrubberCatalystsLoader.parseFromRoot` / `applyLoaded`.
 - **Builtin fallback:** if nothing loads from `RecipeManager`, see mod jar `data/colossal_reactors/recipe/radiation_scrubber_catalysts.json`.
+- **Recipe ids:** each `entries[]` element becomes a progressive RecipeManager holder (`<filePath>_<index>`). Same id for KubeJS — see [Home → Recipe ids](home#recipe-ids-kubejs--viewers--from-24000).
 
 ## Root document
 

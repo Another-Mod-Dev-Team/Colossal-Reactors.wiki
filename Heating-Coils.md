@@ -3,6 +3,21 @@
 
 Loaded from **`recipe/`** (and legacy **`load/`**) as above.
 
+## RecipeManager / KubeJS / viewer ids (from **2.4.0.0.0**)
+
+Iskandert Library expands each coil’s `consume` array into **one RecipeManager entry per option**:
+
+`<namespace>:heating_coils_<coilPath>_<optionIndex>`
+
+Examples (builtin `recipe/heating_coils.json`):
+
+| Coil `id` | Option index | RecipeManager id |
+|-----------|--------------|------------------|
+| `colossal_reactors:heating_coil_energy` | 0 | `colossal_reactors:heating_coils_heating_coil_energy_0` |
+| `colossal_reactors:heating_coil_resource` | 0…3 | `colossal_reactors:heating_coils_heating_coil_resource_0` … `_3` |
+
+KubeJS `event.remove({ id: '…' })`, JEI copy-id, and EMI/REI use that holder id. Gameplay still merges options back into one `HeatingCoilDefinition` per coil `id` (block `_on` / `_off`).
+
 ## Important Notes
 Every time a heating coil is declared, it will create new blocks and therefore requires a full restart of MC.
 Reloading will only reload the logical part of the coils.
