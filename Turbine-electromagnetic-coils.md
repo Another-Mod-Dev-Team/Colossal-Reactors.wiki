@@ -60,16 +60,38 @@ So **coilEff = 1.0** means “full” coil contribution; **0.5** means half the 
 At validation / production, the mod averages flow only over coil cells whose **(crossA, crossB)** column has a **Turbine Rod Controller** on the closure deck — the same columns that drive steam path in multi-rod layouts. Other coil cells still affect **coilEff** (RF) but **not** flow.
 
 \[
-\text{flowEff} = \min\left(\frac{\sum \text{flow\_coe}}{N_{\text{RC}}},\ \frac{\sum \text{flow\_max}}{N_{\text{RC}}}\right)
+\text{materialFlow} = \min\left(\frac{\sum \text{flow\_coe}}{N_{\text{RC}}},\ \frac{\sum \text{flow\_max}}{N_{\text{RC}}}\right)
 \]
 
 If `flow_coe` / `flow_max` are omitted on an entry, both default to **1.0**.
+
+### Coil-depth bonus (config)
+
+Extra coil layers above the closure deck can add a **capped** steam bonus on top of `materialFlow` (not a per-layer stack that replaces blades):
+
+\[
+\text{targetL} = \mathrm{clamp}\big(\mathrm{round}(\mathrm{round}(\text{interiorAlong}/\text{HEIGHT\_DIV}) \times \min(1,\ \text{crossArea}/\text{FOOTPRINT\_REF})),\ 1,\ \text{TARGET\_MAX}\big)
+\]
+
+\[
+\text{usefulL} = \min(\text{actualCoilLayers},\ \text{targetL}),\quad
+\text{layerBonus} = \text{MAX} \times (1 - 1/\text{usefulL})
+\]
+
+\[
+\text{flowEff} = \text{materialFlow} \times \big(1 + \text{layerBonus} \times \min(1,\ \text{validBlades}/\text{GATE\_BLADES})\big)
+\]
+
+Defaults (`turbine.coil`): `MAX=0.20`, `HEIGHT_DIV=10`, `TARGET_MAX=8`, `FOOTPRINT_REF=49` (7×7 interior), `GATE_BLADES=64`.  
+So ~2 useful layers @ interior 16, ~3 @ 32, ~6 @ 64 on a wide footprint; **L=1 → no depth bonus**. Skinny shells (e.g. 5×5) shrink `targetL` via footprint. Layers above `targetL` do not raise `flowEff`.
+
+Non-Website Turbine Builder **clamps** the coil-layer control to `targetL` (Website seeds unchanged for now).
 
 ### What `flow_coe` and `flow_max` mean
 
 | Field | Role | Intuition |
 |-------|------|-----------|
-| **`flow_coe`** | Flow **coefficient** on RC-column coil cells. | Uniform RC fill ≈ this value as the flow multiplier (if ≤ `flow_max`). |
+| **`flow_coe`** | Flow **coefficient** on RC-column coil cells. | Uniform RC fill ≈ this value as the material flow multiplier (if ≤ `flow_max`). |
 | **`flow_max`** | Flow **limiter** on those cells. | Caps mixed RC columns the same way `eff_max` caps RF. |
 
 JEI / EMI / REI show both efficiency and flow lines when present.
@@ -83,9 +105,9 @@ The builder can place **two** materials in the coil zone:
 | **Zone coil** (right-block Coil button) | Coil cells **not** above rod columns | Main RF fill |
 | **Rod-column coil** (beside Efficient / Website seed EditBox) | Coil cells **above rod columns** | Flow-focused material |
 
-Website seeds set both indices from the single seed coil id; you can change them independently afterward. Coil **layer count** (height of the coil zone) is a separate control next to Preview.
+Website seeds set both indices from the single seed coil id; you can change them independently afterward. Coil **layer count** (height of the coil zone) is a separate control next to Preview; on non-Website patterns it is capped to the useful flow-depth **target** for the current size (see above).
 
-Builder simulation / material counts use the dual-fill rules. Mixed hand-built rings still resolve per-block at runtime as above.
+Builder simulation / material counts use the dual-fill rules and the same depth-bonus formula as runtime. Mixed hand-built rings still resolve per-block at runtime as above.
 
 ### Default datapack — efficiency (uniform fill)
 
