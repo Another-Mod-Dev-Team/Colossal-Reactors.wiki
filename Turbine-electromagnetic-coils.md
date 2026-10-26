@@ -70,7 +70,8 @@ If `flow_coe` / `flow_max` are omitted on an entry, both default to **1.0**.
 Extra coil layers above the closure deck can add a **capped** steam bonus on top of `materialFlow` (not a per-layer stack that replaces blades):
 
 \[
-\text{targetL} = \mathrm{clamp}\big(\mathrm{round}(\mathrm{round}(\text{interiorAlong}/\text{HEIGHT\_DIV}) \times \min(1,\ \text{crossArea}/\text{FOOTPRINT\_REF})),\ 1,\ \text{TARGET\_MAX}\big)
+\text{exteriorAlong} = \text{interiorAlong} + 2,\quad
+\text{targetL} = \mathrm{clamp}\big(\mathrm{round}(\mathrm{round}(\text{exteriorAlong}/\text{HEIGHT\_DIV}) \times \min(1,\ \text{crossArea}/\text{FOOTPRINT\_REF})),\ 1,\ \text{TARGET\_MAX}\big)
 \]
 
 \[
@@ -83,7 +84,7 @@ Extra coil layers above the closure deck can add a **capped** steam bonus on top
 \]
 
 Defaults (`turbine.coil`): `MAX=0.20`, `HEIGHT_DIV=10`, `TARGET_MAX=8`, `FOOTPRINT_REF=49` (7×7 interior), `GATE_BLADES=64`.  
-So ~2 useful layers @ interior 16, ~3 @ 32, ~6 @ 64 on a wide footprint; **L=1 → no depth bonus**. Skinny shells (e.g. 5×5) shrink `targetL` via footprint. Layers above `targetL` do not raise `flowEff`.
+Height uses **exterior** along (interior + casing), so ~2 useful layers @ exterior 16, ~3 @ 32, ~6 @ 64 on a wide footprint; **L=1 → no depth bonus**. Skinny shells (e.g. 5×5) shrink `targetL` via footprint. Layers above `targetL` do not raise `flowEff`.
 
 Non-Website Turbine Builder **clamps** the coil-layer control to `targetL` (Website seeds unchanged for now).
 
