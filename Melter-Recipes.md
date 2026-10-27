@@ -37,7 +37,7 @@ Each face uses `MelterHeatsLoader.getFactorFor` (block match first, else fluid).
 
 ## Merge behaviour
 
-Recipes are stored in a **list**; order is the order files are merged and entries appended (see `MelterRecipesLoader.applyLoaded`). Later duplicate inputs depend on scan order — prefer unique `input` selectors per pack.
+Merge: each RecipeManager file keeps its own recipe ids. Runtime and JEI/EMI/REI, for the same `input` selector + `count`, keep the **last** recipe (addon replace). Distinct inputs stay additive (`MelterRecipesLoader.applyLoaded`).
 
 ## Reference code
 

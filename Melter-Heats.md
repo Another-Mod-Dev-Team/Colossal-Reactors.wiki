@@ -43,7 +43,7 @@ If `product <= 0`, progress does not advance.
 
 ## Merge behaviour
 
-All parsed entries from all `melter_heats` files are **appended** to one list (`MelterHeatsLoader.applyLoaded`). First matching entry per face wins inside iteration order.
+Merge: each RecipeManager file keeps its own recipe ids. Runtime and JEI/EMI/REI, for the same block/fluid selector sets, keep the **last** heat entry (addon replace). Distinct selector sets stay additive (`MelterHeatsLoader.applyLoaded`). First remaining match per face wins in iteration order.
 
 ## Reference code
 

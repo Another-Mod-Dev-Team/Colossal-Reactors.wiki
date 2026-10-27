@@ -57,7 +57,7 @@ Feature availability by **Colossal Reactors** release (NeoForge builds; semver i
 | **2.3.0.0.0** | **Mekanism** on reactor and turbine ports: `%` selectors, gas tanks, **`chemical`** in fuel `sub_type`, coolant `outputs` (liquid + gas), turbine Mek steam input and dual condensate `outputs`. Requires Mekanism loaded (**1.21.1 line only** — see below). |
 | **2.4.0.0.0** | **Native datapack RecipeTypes** under `recipe/` with Library progressive holder ids shared by KubeJS / JEI / EMI / REI. **Iskandert Library** (versions above) and **ACM** required. **EMI / REI / JEI** for Colossal recipe types on both lines. Reactor and turbine **builder simulators** show **consumption / production ratio**. Reactor simulation **caps non-adjacent heat sink** contribution at **4× rod count**. **Heating coils** canonical in `recipe/` (`entries` bundle); **`load/` retrocompat** on reload (new coil ids still need a full game restart for blocks). Melter progress bar opens melter recipes in the active viewer. |
 | **2.5.0.0.0** | **Website** builder pattern (`mdcr1` / `mdct1`), Hyperflow multi rod-controller turbines (−5% blade efficiency if any column lacks a controller), JEI ghost → Mark Input, dynamic reactor rod tint (`color` on fuel), GuideME **pt_br**. |
-| **2.6.0.0.0** | Turbine Builder modes **Website → Flow → HyperFlow → Custom → None**; HyperFlow uses ModDecoded **bestLayout**; dual builder coil materials (zone vs rod-column); datapack **`flow_coe` / `flow_max`** + capped **coil-depth** steam bonus (exterior height target); Reactor Frame **concentric 1-wide rings**; builder GUIs **250×250** (Simulation stays 230 controller). See [Turbine Elec Coils](turbine-elec-coils) for flow fields. |
+| **2.6.0.0.0** | Turbine Builder modes **Website → Flow → HyperFlow → Custom → None**; HyperFlow uses ModDecoded **bestLayout**; dual builder coil materials (zone vs rod-column); **`mdct2`** seeds when rod-column coil ≠ zone coil; datapack **`flow_coe` / `flow_max`** + capped **coil-depth** steam bonus; Reactor Frame **concentric 1-wide rings**; builder GUIs **250×250**; preview inset shell (iska 1.13). See [Turbine Elec Coils](turbine-elec-coils), [Turbine Website Seeds](turbine-website-seeds), [Turbine Builder](turbine-builder). |
 
 Pages below mark **from 2.2.0.0.0**, **from 2.3.0.0.0**, **from 2.4.0.0.0**, or **from 2.6.0.0.0** only on those features.
 
@@ -102,6 +102,8 @@ On the **1.21.1** line: resource ports gain a **gas** tank and solid/liquid/gas 
 |------|--------------|--------------------------------|
 | [Turbine Generation](turbine-generation) | `colossal_reactors:turbine_generation` | `data/colossal_reactors/recipe/turbine/turbine_generation.json` |
 | [Turbine Elec Coils](turbine-elec-coils) | `colossal_reactors:elec_coils` | `data/colossal_reactors/recipe/turbine/elec_coils.json` |
+| [Turbine Website Seeds](turbine-website-seeds) | — (builder `mdct1` / `mdct2`) | [ModDecoded calculator](https://moddecoded.com/tools/colossal-reactors/turbine-calculator/) |
+| [Turbine Builder](turbine-builder) | — (GUI / patterns) | in-game Turbine Builder |
 
 ### Other (`recipe/` pipeline)
 

@@ -34,7 +34,15 @@ Merge: `coolant_id` (generation id) is the map key; internal defaults are regist
 ## Simulation notes
 
 - Turbine controller picks the generation definition matching steam in ports.
-- RF output scales with `rf_production`, rotor/blade geometry, and **coil efficiency** in the coil zone (see [Turbine Elec Coils](turbine-elec-coils#how-coil-efficiency-works)).
+- From **2.6.0.0.0**, max steam throughput and RF also scale with **flowEff** (rod-column coil average × coil-depth bonus). See [Turbine Elec Coils](turbine-elec-coils#how-flow-works-from-26000).
+- RF output scales with `rf_production`, rotor/blade geometry, **coilEff**, **bladeEff**, and **flowEff**:
+
+\[
+\text{steamCap} \propto \text{validBlades} \times \text{bladeSteam} \times \text{flowEff},\quad
+\text{RF/tick} \propto \text{steam} \times \text{rf\_per\_mB} \times \text{coilEff} \times \text{bladeEff} \times \text{flowEff}
+\]
+
+(Details: [Turbine Elec Coils](turbine-elec-coils#how-coil-efficiency-works).)
 
 ### Mekanism steam and condensate (from **2.3.0.0.0**, **MC 1.21.1 line only**)
 

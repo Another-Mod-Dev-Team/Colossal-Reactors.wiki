@@ -33,7 +33,7 @@ Rules:
 - An entry with **both** `valid_blocks` and `valid_liquids` non-empty is unusual; parser allows it if both lists exist.
 - Entries with neither non-empty are skipped.
 
-Merge: entries are **appended** in file scan order unless `overwrite` clears the list.
+Merge: each RecipeManager file keeps its own recipe ids. Runtime and JEI/EMI/REI flatten holders and, for the same `valid_blocks`+`valid_liquids` selector lists, **last file wins** (addon replace). Distinct selector lists stay additive.
 
 ## Reference code
 

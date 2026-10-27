@@ -15,20 +15,20 @@ Builtin fallback: `data/colossal_reactors/recipe/turbine/elec_coils.json` is loa
 
 ## How coil efficiency works
 
-When the turbine structure is validated, the mod scans every **non-air** block in the coil zone. For each block it looks up `eff_coe` and `eff_max` from the matching datapack entry (first matching `valid_blocks` wins).
+When the turbine structure is validated (and in the Turbine Builder simulator), the mod scans **every cell** of the coil zone. For each cell it looks up `eff_coe` / `eff_max` from the matching datapack entry (first matching `valid_blocks` wins). **Air** contributes config `turbine` → `coil` → `000_emptyCoilEfficiency` (default **0.3**) to both sums, unless legacy ignore-air is on (`001_legacyIgnoreAirInCoilAverage`, 2.4.1-style).
 
-Then it computes a single **coil efficiency** value used at runtime:
+Then it computes a single **coil efficiency** (same formula as the [ModDecoded Turbine Calculator](https://moddecoded.com/tools/colossal-reactors/turbine-calculator/)):
 
 \[
 \text{coilEff} = \min\left(\frac{\sum \text{eff\_coe}}{N},\ \frac{\sum \text{eff\_max}}{N}\right)
 \]
 
-where \(N\) = number of non-air coil blocks (air gaps in the ring are **not** counted by default; see config legacy options).
+where \(N\) = number of counted coil-zone cells (all cells from **2.4.2+** by default).
 
-That value multiplies RF production together with blade efficiency and steam rate (`TurbineProductionMath`):
+That value multiplies RF together with blade efficiency, **flowEff** (2.6), and steam (`TurbineProductionMath`):
 
 \[
-\text{RF/tick} \propto \text{steam} \times \text{rf\_per\_mB} \times \text{coilEff} \times \text{bladeEff}
+\text{RF/tick} \propto \text{steam} \times \text{rf\_per\_mB} \times \text{coilEff} \times \text{bladeEff} \times \text{flowEff}
 \]
 
 So **coilEff = 1.0** means “full” coil contribution; **0.5** means half the RF you would get with the same steam and blades at 1.0. The turbine controller GUI shows this value after validation.
@@ -43,15 +43,17 @@ So **coilEff = 1.0** means “full” coil contribution; **0.5** means half the 
 **Uniform fill (one material everywhere):**  
 `coilEff ≈ eff_coe` (because `avg(eff_coe) ≤ avg(eff_max)`).
 
-**Mixed fill:** both fields are averaged **by block count**. Example — half graphite, half netherite:
+**Mixed fill:** both fields are averaged **by cell count**. Example — half graphite, half netherite in a fully filled zone:
 
 - `avg(eff_coe) = (0.5 + 1.3) / 2 = 0.9`
 - `avg(eff_max) = (0.66 + 1.5) / 2 = 1.08`
 - `coilEff = min(0.9, 1.08) = **0.9**`
 
-**No coil blocks** (empty coil zone, or only air in the zone): uses config `turbine` → `coil` → `000_emptyCoilEfficiency` (default **0.3**), not the datapack entry values.
+**Empty / air cells (default 2.4.2+):** each air cell adds `emptyCoil` to both sums and still increases \(N\). A single strong coil block in a large mostly-air zone is diluted toward `emptyCoil`. Fill the layer for full material efficiency.
 
-**Partial fill:** only placed blocks enter the average; unfilled air cells are ignored (unless a pack/config counts air). Ten netherite blocks in a zone that could hold twenty still give `coilEff` for those blocks — but you should fill the zone for a valid build.
+**Legacy air skip:** with `001_legacyIgnoreAirInCoilAverage`, air cells are omitted from the RF average (only solid coil blocks count), matching 2.4.1 and older.
+
+**Air vs flow on rod columns (2.6):** in columns above a Turbine Rod Controller, air still uses **`emptyCoil` for RF** in the zone average, but **flow** for that cell is **1.0** (neutral) — not `emptyCoil`. Solid coil materials use their `flow_coe` / `flow_max` there.
 
 ## How flow works (from **2.6.0.0.0**)
 
@@ -106,9 +108,9 @@ The builder can place **two** materials in the coil zone:
 | **Zone coil** (right-block Coil button) | Coil cells **not** above rod columns | Main RF fill |
 | **Rod-column coil** (beside Efficient / Website seed EditBox) | Coil cells **above rod columns** | Flow-focused material |
 
-Website seeds set both indices from the single seed coil id; you can change them independently afterward. Coil **layer count** (height of the coil zone) is a separate control next to Preview; on non-Website patterns it is capped to the useful flow-depth **target** for the current size (see above).
+Website seeds: **mdct1** uses one coil id for both; **mdct2** carries a separate `rodCoil` when zone ≠ rod-column (see [Turbine Website Seeds](turbine-website-seeds)). Cycling either builder coil control rewrites the seed. Coil **layer count** is a separate control; on non-Website patterns it is capped to the useful flow-depth **target** for the current size (see above). Patterns and sim: [Turbine Builder](turbine-builder).
 
-Builder simulation / material counts use the dual-fill rules and the same depth-bonus formula as runtime. Mixed hand-built rings still resolve per-block at runtime as above.
+Builder simulation / material counts use the dual-fill rules and the same depth-bonus / coil-average formulas as runtime. Mixed hand-built rings still resolve per-block at runtime as above.
 
 ### Default datapack — efficiency (uniform fill)
 
@@ -160,7 +162,6 @@ Values are **multipliers**, not percents.
 |-------|------|----------|-------------|
 | `type` | string | yes | Must be `colossal_reactors:elec_coils`. |
 | `entries` | array of objects | yes | Ordered list of coil material definitions. |
-| `overwrite` | boolean | no | If `true`, clears previously loaded entries from earlier files before appending this file's entries. |
 
 ## Entry object (`entries[]`)
 
@@ -174,7 +175,7 @@ Values are **multipliers**, not percents.
 
 Entries with empty `valid_blocks` are skipped. An entry that only lists `minecraft:air` is used as the synthetic air / empty option in the builder list.
 
-Merge: entries are **appended** in file scan order unless `overwrite` clears the list. First matching definition wins at runtime when resolving a block state.
+Merge: each RecipeManager file keeps its own recipe ids (no CR↔addon id collision). Runtime and JEI/EMI/REI flatten holders and, for the same `valid_blocks` selector list, **last file wins**. When resolving a block state, the first remaining matching definition is used.
 
 ## Reference code
 
