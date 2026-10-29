@@ -41,7 +41,7 @@ In JEI / EMI / REI, enable advanced tooltips and copy the recipe id from the Col
 
 | Mod id | Minimum version | Notes |
 |--------|-----------------|-------|
-| `iska_lib` (Iskandert Library) | **1.12.0.1.0** | Required dependency; recipe bundle splitting and shared APIs. |
+| `iska_lib` (Iskandert Library) | **1.13.0.0.0** | Required dependency; recipe bundle splitting, preview inset shell, shared APIs. |
 | `another_config_manager` | 1.0.0.0.0 | **ACM** — in-game config browser (required). |
 | `fusion` | 1.2.0 | Reactor glass / casing connected textures (unchanged). |
 
@@ -57,7 +57,7 @@ Feature availability by **Colossal Reactors** release (NeoForge builds; semver i
 | **2.3.0.0.0** | **Mekanism** on reactor and turbine ports: `%` selectors, gas tanks, **`chemical`** in fuel `sub_type`, coolant `outputs` (liquid + gas), turbine Mek steam input and dual condensate `outputs`. Requires Mekanism loaded (**1.21.1 line only** — see below). |
 | **2.4.0.0.0** | **Native datapack RecipeTypes** under `recipe/` with Library progressive holder ids shared by KubeJS / JEI / EMI / REI. **Iskandert Library** (versions above) and **ACM** required. **EMI / REI / JEI** for Colossal recipe types on both lines. Reactor and turbine **builder simulators** show **consumption / production ratio**. Reactor simulation **caps non-adjacent heat sink** contribution at **4× rod count**. **Heating coils** canonical in `recipe/` (`entries` bundle); **`load/` retrocompat** on reload (new coil ids still need a full game restart for blocks). Melter progress bar opens melter recipes in the active viewer. |
 | **2.5.0.0.0** | **Website** builder pattern (`mdcr1` / `mdct1`), Hyperflow multi rod-controller turbines (−5% blade efficiency if any column lacks a controller), JEI ghost → Mark Input, dynamic reactor rod tint (`color` on fuel), GuideME **pt_br**. |
-| **2.6.0.0.0** | Turbine Builder modes **Website → Flow → HyperFlow → Custom → None**; HyperFlow uses ModDecoded **bestLayout**; dual builder coil materials (zone vs rod-column); **`mdct2`** seeds when rod-column coil ≠ zone coil; datapack **`flow_coe` / `flow_max`** + capped **coil-depth** steam bonus; Reactor Frame **concentric 1-wide rings**; builder GUIs **250×250**; preview inset shell (iska 1.13). See [Turbine Elec Coils](turbine-elec-coils), [Turbine Website Seeds](turbine-website-seeds), [Turbine Builder](turbine-builder). |
+| **2.6.0.0.0** | Turbine Builder modes **Website → Flow → HyperFlow → Custom → None**; HyperFlow uses ModDecoded **bestLayout**; dual builder coil materials (zone vs rod-column); **`mdct2` / `mdcr2`** seeds with recipe selectors (`~` = `#` for tags; CSV maps optional); tag coil auto-place uses **buffer item** (not tag first); datapack **`flow_coe` / `flow_max`** + capped **coil-depth** steam bonus; Reactor Frame **concentric 1-wide rings**; builder GUIs **250×250**; preview inset shell (iska 1.13). See [Turbine Elec Coils](turbine-elec-coils), [Turbine Website Seeds](turbine-website-seeds), [Reactor Website Seeds](reactor-website-seeds), [Turbine Builder](turbine-builder). |
 
 Pages below mark **from 2.2.0.0.0**, **from 2.3.0.0.0**, **from 2.4.0.0.0**, or **from 2.6.0.0.0** only on those features.
 
@@ -102,7 +102,8 @@ On the **1.21.1** line: resource ports gain a **gas** tank and solid/liquid/gas 
 |------|--------------|--------------------------------|
 | [Turbine Generation](turbine-generation) | `colossal_reactors:turbine_generation` | `data/colossal_reactors/recipe/turbine/turbine_generation.json` |
 | [Turbine Elec Coils](turbine-elec-coils) | `colossal_reactors:elec_coils` | `data/colossal_reactors/recipe/turbine/elec_coils.json` |
-| [Turbine Website Seeds](turbine-website-seeds) | — (builder `mdct1` / `mdct2`) | [ModDecoded calculator](https://moddecoded.com/tools/colossal-reactors/turbine-calculator/) |
+| [Turbine Website Seeds](turbine-website-seeds) | — (builder `mdct1` / `mdct2`, selectors) | [ModDecoded turbine calculator](https://moddecoded.com/tools/colossal-reactors/turbine-calculator/) |
+| [Reactor Website Seeds](reactor-website-seeds) | — (builder `mdcr1` / `mdcr2`, selectors) | [ModDecoded reactor calculator](https://moddecoded.com/tools/colossal-reactors/reactor-calculator/) |
 | [Turbine Builder](turbine-builder) | — (GUI / patterns) | in-game Turbine Builder |
 
 ### Other (`recipe/` pipeline)

@@ -108,7 +108,9 @@ The builder can place **two** materials in the coil zone:
 | **Zone coil** (right-block Coil button) | Coil cells **not** above rod columns | Main RF fill |
 | **Rod-column coil** (beside Efficient / Website seed EditBox) | Coil cells **above rod columns** | Flow-focused material |
 
-Website seeds: **mdct1** uses one coil id for both; **mdct2** carries a separate `rodCoil` when zone ≠ rod-column (see [Turbine Website Seeds](turbine-website-seeds)). Cycling either builder coil control rewrites the seed. Coil **layer count** is a separate control; on non-Website patterns it is capped to the useful flow-depth **target** for the current size (see above). Patterns and sim: [Turbine Builder](turbine-builder).
+Website seeds: **mdct1** uses one short coil id for both; **mdct2** uses datapack selectors (`~c:…` = `#c:…`) and a separate `rodCoil` when zone ≠ rod-column or the coil is not in the optional CSV short-id map (see [Turbine Website Seeds](turbine-website-seeds)). Cycling either builder coil control rewrites the seed. Coil **layer count** is a separate control; on non-Website patterns it is capped to the useful flow-depth **target** for the current size (see above). Patterns and sim: [Turbine Builder](turbine-builder).
+
+When auto-building, tag-based coil options place the **matching item from the builder buffer**, not the first block listed in the tag.
 
 Builder simulation / material counts use the dual-fill rules and the same depth-bonus / coil-average formulas as runtime. Mixed hand-built rings still resolve per-block at runtime as above.
 

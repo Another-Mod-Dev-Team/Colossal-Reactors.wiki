@@ -21,7 +21,11 @@ Blade variant: **Efficient** / **Productive** (growth profile). Coil layers are 
 - **Zone coil** — material for most coil-zone cells.
 - **Rod-column coil** — material on columns above Turbine Rod Controllers (steam **flow** average); other cells still drive **coilEff** (RF).
 
-On Website pattern, changing either control rewrites the seed (`mdct2` when they differ). See [Turbine Elec Coils](turbine-elec-coils).
+On Website pattern, changing either control rewrites the seed (`mdct2` when they differ or the coil is outside the short-id CSV table; mdct2 fields use recipe selectors with `~` for tags). See [Turbine Website Seeds](turbine-website-seeds) and [Turbine Elec Coils](turbine-elec-coils).
+
+## Tag materials / auto-build
+
+Coil recipes that use **block tags** (`#c:storage_blocks/gold`, …) accept any matching block in the builder buffer. Auto-build **places that buffer block** (and consumes it). It does not force the first member of the tag. Solid heat sinks on the Reactor Builder already followed the same rule.
 
 ## Simulation
 
