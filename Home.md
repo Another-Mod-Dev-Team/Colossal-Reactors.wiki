@@ -1,5 +1,11 @@
 # Colossal Reactors PackDev Documentation
 
+> [!IMPORTANT]
+> ## 📖 This documentation has moved to [Another Mod Dev Wiki](https://www.anothermoddevwiki.eu/#/colossal-reactors/Home)
+> The **recommended** place to read these docs is now **[anothermoddevwiki.eu](https://www.anothermoddevwiki.eu/#/colossal-reactors/Home)**: better navigation, full-text search across all my mods, and a cleaner layout.
+>
+> This GitHub wiki is still kept up to date as a backup, but the website is the primary source.
+
 From **2.4.0.0.0**, Colossal datapack JSON is registered as native Minecraft **RecipeType** entries under `data/<namespace>/recipe/**/*.json`. On reload, `ColossalRecipeData` reads `RecipeManager` and applies definitions into runtime loaders (gameplay, JEI, EMI, REI).
 
 | Source | Path | Purpose |
